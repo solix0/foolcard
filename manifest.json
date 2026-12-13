@@ -1,0 +1,25 @@
+{
+  "name": "FOOLCARD",
+  "short_name": "FOOLCARD",
+  "description": "Класична карткова гра «Дурак» онлайн по мережі через P2P.",
+  "start_url": "/foolcard/",
+  "scope": "/foolcard/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#121212",
+  "theme_color": "#1b4d3e",
+  "icons": [
+    {
+      "src": "/foolcard/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/foolcard/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

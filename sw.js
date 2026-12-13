@@ -1,0 +1,48 @@
+const CACHE_NAME = 'foolcard-v2';
+const ASSETS = [
+  '/foolcard/',
+  '/foolcard/index.html',
+  '/foolcard/mobile.html',
+  '/foolcard/logo.png',
+  '/foolcard/ava.png',
+  '/foolcard/emoji.png',
+  '/foolcard/back.png'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => {
+      return cache.addAll(ASSETS).catch(() => {});
+    })
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+      )
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+
+  event.respondWith(
+    fetch(event.request)
+      .then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((cache) => {
+          if (event.request.url.startsWith(self.location.origin)) {
+            cache.put(event.request, copy);
+          }
+        });
+        return res;
+      })
+      .catch(() => caches.match(event.request))
+  );
+});

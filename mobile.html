@@ -7,6 +7,12 @@
     <meta property="og:image" content="https://solix0.github.io/foolcard/prewiev.png">
     <meta property="og:url" content="https://solix0.github.io/foolcard/">
     <meta property="og:type" content="website">
+
+    <link rel="manifest" href="/foolcard/manifest.json">
+<meta name="theme-color" content="#1b4d3e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="/foolcard/logo.png">
     
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -3741,6 +3747,14 @@
             document.getElementById('modal-desc').innerText = desc;
             document.getElementById('game-over-modal').classList.remove('hidden');
         }
+
+        if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/foolcard/sw.js').catch((err) => {
+      console.warn('SW registration failed:', err);
+    });
+  });
+}
     </script>
 </body>
 </html>
