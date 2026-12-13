@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <!-- Основні метатеги для прев'ю посилання (Open Graph) -->
     <meta property="og:title" content="FOOLCARD — Грайте в Дурака онлайн з другом">
     <meta property="og:description" content="Зіграйте в класичну карткову гру «Дурак» по мережі через зручний P2P зв'язок прямо у браузері. Без зайвих реєстрацій!">
     <meta property="og:image" content="https://solix0.github.io/foolcard/prewiev.png">
@@ -12,7 +11,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="logo.png">
     <title>FOOLCARD</title>
-    <!-- Підключаємо PeerJS для P2P з'єднання через код -->
     <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
     <style>
         * {
@@ -48,7 +46,6 @@
             z-index: 10;
         }
 
-        /* КРАСИВИЙ ФОН ДЛЯ ГОЛОВНОГО МЕНЮ ТА ЕКРАНІВ АВТОРИЗАЦІЇ/ГРИ */
         #main-menu, #auth-screen, #play-menu {
             background: radial-gradient(circle at center, #1b4d3e 0%, #0d231b 60%, #071410 100%);
             position: relative;
@@ -164,6 +161,7 @@
             color: #fff;
             outline: none;
             transition: border-color 0.2s;
+            user-select: text;
         }
 
         input[type="text"]:focus {
@@ -195,35 +193,13 @@
             width: auto;
         }
 
-        .tab-btn:first-child {
-            border-radius: 8px 0px 0px 8px;
-        }
+        .tab-btn:first-child { border-radius: 8px 0px 0px 8px; }
+        .tab-btn:last-child { border-radius: 0px 8px 8px 0px; }
+        .tab-btn:hover { background: rgba(255,255,255,0.05); transform: none; color: #fff; }
+        .tab-btn.active { background: #ffffff; color: #121212; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
 
-        .tab-btn:last-child {
-            border-radius: 0px 8px 8px 0px;
-        }
-
-        .tab-btn:hover {
-            background: rgba(255,255,255,0.05);
-            transform: none;
-            color: #fff;
-        }
-
-        .tab-btn.active {
-            background: #ffffff;
-            color: #121212;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-        }
-
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+        .tab-content { display: none; }
+        .tab-content.active { display: flex; flex-direction: column; gap: 12px; }
 
         .info-hover-card-1,
         .info-hover-card-2,
@@ -246,6 +222,739 @@
             box-shadow: 0 6px 16px rgba(0,0,0,0.4);
         }
 
+.home-chat-btn {
+    position: relative;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+        .home-chat-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+.home-chat-badge {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    background: #ffffff;
+    color: #121212;
+    font-size: 11px;
+    font-weight: 800;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 20px;
+    padding: 0 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+}
+
+        /* =========================================================
+           IPHONE-STYLE TOP NOTIFICATION BANNER (3 СЕКУНДЫ)
+           ========================================================= */
+        .ios-notification {
+            position: fixed;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 370px;
+            max-width: calc(100vw - 24px);
+            background: rgba(18, 18, 18, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 20px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75);
+            z-index: 9999;
+            cursor: pointer;
+            transition: top 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s ease;
+        }
+        .ios-notification.show {
+            top: 16px;
+        }
+        .ios-notification:active {
+            transform: translateX(-50%) scale(0.97);
+        }
+        .ios-notif-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(0, 0, 0, 0.4);
+        }
+        .ios-notif-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .ios-notif-body {
+            flex: 1;
+            min-width: 0;
+            text-align: left;
+        }
+        .ios-notif-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2px;
+        }
+        .ios-notif-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .ios-notif-time {
+            font-size: 11px;
+            color: #90a4ae;
+            flex-shrink: 0;
+            margin-left: 8px;
+        }
+        .ios-notif-text {
+            font-size: 13px;
+            color: #cfd8dc;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* =========================================================
+           FOOLCARD CHAT MODAL (СТИЛЬ FOOLCARD + ФОН ИГРЫ + УВЕЛИЧЕННЫЙ)
+           ========================================================= */
+        .soc-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(27, 77, 62, 0.88) 0%, rgba(13, 35, 27, 0.92) 60%, rgba(7, 20, 16, 0.96) 100%);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 60;
+            padding: 24px;
+            overflow: hidden;
+        }
+
+        .soc-modal-overlay::before {
+            content: "♠ ♣ ♦ ♥ ♠ ♣ ♦ ♥";
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            right: -50px;
+            bottom: -50px;
+            font-size: 120px;
+            color: rgba(255, 255, 255, 0.018);
+            line-height: 1.5;
+            letter-spacing: 50px;
+            z-index: 0;
+            transform: rotate(-15deg);
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .soc-modal-window {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 1080px;
+            height: 720px;
+            max-height: 92vh;
+            background: rgba(18, 18, 18, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 22px;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: chatSlideIn 0.22s ease;
+        }
+
+        .soc-sidebar {
+            width: 350px;
+            background: rgba(12, 16, 15, 0.65);
+            border-right: 1px solid rgba(255, 255, 255, 0.09);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .soc-sidebar-header {
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            height: 66px;
+        }
+
+        .soc-sidebar-header h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .soc-close-modal-btn {
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #e0e0e0;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: none;
+            flex-shrink: 0;
+            transition: background 0.2s, color 0.2s;
+        }
+        .soc-close-modal-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+            color: #fff;
+            transform: none;
+        }
+
+        .soc-search-box {
+            padding: 14px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .soc-search-box input[type="text"] {
+            flex: 1;
+            margin-bottom: 0;
+            padding: 10px 14px;
+            font-size: 14px;
+            text-align: left;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 10px;
+            color: #fff;
+        }
+        .soc-search-box input[type="text"]:focus {
+            border-color: rgba(255, 255, 255, 0.45);
+            background: rgba(0, 0, 0, 0.55);
+        }
+
+        .soc-connect-btn {
+            width: auto;
+            height: 40px;
+            padding: 0 16px;
+            background: #ffffff;
+            border: none;
+            border-radius: 10px;
+            color: #121212;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            flex-shrink: 0;
+        }
+        .soc-connect-btn:hover {
+            background: #f5f5f5;
+            color: #121212;
+            transform: translateY(-1px);
+        }
+
+        .soc-chats-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 6px 14px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .soc-chats-list::-webkit-scrollbar,
+        .soc-messages-area::-webkit-scrollbar {
+            width: 5px;
+        }
+        .soc-chats-list::-webkit-scrollbar-thumb,
+        .soc-messages-area::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 6px;
+        }
+
+        .soc-chat-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 9px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s, transform 0.15s;
+        }
+        .soc-chat-item:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.18);
+            transform: translateY(-1px);
+        }
+        .soc-chat-item.active {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .soc-chat-item-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .soc-chat-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            position: relative;
+            flex-shrink: 0;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .soc-chat-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .soc-status-dot {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid #121212;
+            background: #555;
+        }
+        .soc-status-dot.online { background: #2ecc71; }
+        .soc-status-dot.offline { background: #e74c3c; }
+        .soc-status-dot.connecting { background: #f1c40f; }
+
+        .soc-chat-meta {
+            flex: 1;
+            min-width: 0;
+            text-align: left;
+        }
+        .soc-chat-nick {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .soc-chat-last {
+            font-size: 12px;
+            color: #90a4ae;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 2px;
+        }
+
+        .soc-unread-pill {
+            background: #ffffff;
+            color: #121212;
+            border-radius: 20px;
+            min-width: 22px;
+            height: 22px;
+            font-size: 11px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 6px;
+            margin-right: 6px;
+        }
+
+        .soc-remove-chat-btn {
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b0bec5;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: none;
+            flex-shrink: 0;
+        }
+        .soc-remove-chat-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
+            color: #fff;
+            transform: none;
+        }
+
+        .soc-empty-list {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #78909c;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Правая колонка FOOLCARD Chat (Окно диалога) */
+        .soc-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: radial-gradient(circle at center, rgba(27, 77, 62, 0.28) 0%, rgba(13, 35, 27, 0.42) 65%, rgba(7, 20, 16, 0.58) 100%);
+            position: relative;
+            min-width: 0;
+        }
+
+        .soc-chat-header {
+            position: relative;
+            height: 66px;
+            padding: 10px 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        /* Ник собеседника по середине шапки */
+        .soc-peer-pill {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(18, 18, 18, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 5px 16px 5px 7px;
+            border-radius: 15px;
+            max-width: 48%;
+        }
+        .soc-peer-pill-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            position: relative;
+            flex-shrink: 0;
+        }
+        .soc-peer-pill-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .soc-peer-pill-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .soc-invite-play-btn {
+            margin-left: auto;
+            width: auto;
+            padding: 9px 16px;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #121212;
+            font-size: 13px;
+            font-weight: 700;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+        }
+        .soc-invite-play-btn:hover {
+            background: #f5f5f5;
+            transform: translateY(-1px);
+        }
+        .soc-invite-play-btn:disabled {
+            background: rgba(255, 255, 255, 0.1);
+            color: #78909c;
+            box-shadow: none;
+        }
+
+        .soc-messages-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: transparent;
+        }
+
+        .soc-msg {
+            max-width: 72%;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 14px;
+            line-height: 1.4;
+            word-wrap: break-word;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            user-select: text;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+        .soc-msg.my {
+            align-self: flex-end;
+            background: #ffffff;
+            color: #121212;
+            border-bottom-right-radius: 4px;
+            font-weight: 500;
+        }
+        .soc-msg.other {
+            align-self: flex-start;
+            background: rgba(18, 18, 18, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #f0f0f0;
+            border-bottom-left-radius: 4px;
+        }
+        .soc-msg img {
+            max-width: 260px;
+            border-radius: 10px;
+            margin-top: 4px;
+        }
+        .soc-msg-time {
+            font-size: 10px;
+            opacity: 0.6;
+            margin-top: 4px;
+            text-align: right;
+        }
+
+        .soc-emoji-img-btn img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+    filter: brightness(0) invert(1);
+}
+
+        .game-invite-card {
+            background: rgba(13, 35, 27, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-top: 2px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 230px;
+            color: #ffffff;
+        }
+        .game-invite-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .game-invite-sub {
+            font-size: 12px;
+            color: #b0bec5;
+        }
+        .game-invite-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .invite-accept-btn {
+            flex: 1;
+            padding: 8px 12px;
+            font-size: 12px;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #121212;
+            box-shadow: none;
+        }
+        .invite-accept-btn:hover {
+            background: #e0e0e0;
+            transform: none;
+        }
+        .invite-decline-btn {
+            flex: 1;
+            padding: 8px 12px;
+            font-size: 12px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #cfd8dc;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: none;
+        }
+        .invite-decline-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+            color: #fff;
+            transform: none;
+        }
+        .invite-status-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #90a4ae;
+            padding: 4px 0;
+        }
+
+        .soc-typing {
+            align-self: flex-start;
+            background: rgba(18, 18, 18, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 10px 14px;
+            display: inline-flex;
+            gap: 4px;
+            align-items: center;
+        }
+        .soc-typing span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #b0bec5;
+            animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+        .soc-typing span:nth-child(1) { animation-delay: -0.32s; }
+        .soc-typing span:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        .soc-input-bar-wrap {
+            position: relative;
+        }
+
+        .soc-emoji-pool {
+            position: absolute;
+            left: 16px;
+            bottom: calc(100% + 8px);
+            background: rgba(18, 18, 18, 0.96);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 14px;
+            padding: 8px 10px;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 4px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+            z-index: 25;
+            animation: chatSlideIn 0.16s ease;
+        }
+
+.soc-pool-emoji-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 18px;
+    line-height: 1;
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+}
+
+        .soc-pool-emoji-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+            transform: scale(1.12);
+            box-shadow: none;
+        }
+
+        .soc-input-bar {
+            padding: 12px 16px;
+            background: rgba(18, 18, 18, 0.72);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .soc-circle-btn {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            padding: 0;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: none;
+        }
+        .soc-circle-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
+            transform: none;
+        }
+        .soc-circle-btn.active {
+            background: rgba(255, 255, 255, 0.22);
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .soc-input-bar input[type="text"] {
+            flex: 1;
+            margin-bottom: 0;
+            padding: 11px 16px;
+            font-size: 14px;
+            text-align: left;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 10px;
+            color: #fff;
+        }
+        .soc-input-bar input[type="text"]:focus {
+            border-color: rgba(255, 255, 255, 0.45);
+            background: rgba(0, 0, 0, 0.55);
+        }
+
+        .soc-no-chat-selected {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #90a4ae;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* =========================================================
+           ОСТАЛЬНЫЕ СТИЛИ ИГРЫ
+           ========================================================= */
         header {
             text-align: center;
             background: rgba(0, 0, 0, 0.35);
@@ -307,7 +1016,6 @@
             white-space: nowrap;
         }
 
-        /* КНОПКА ЧАТУ В HEADER */
         .chat-toggle-btn {
             width: auto;
             padding: 9px 16px;
@@ -328,23 +1036,22 @@
             transform: translateY(-1px);
         }
 
-.chat-unread-dot {
-    position: absolute;
-    top: -4px;
-    right: -4px;
-    width: 11px;
-    height: 11px;
-    background: #ff5252;
-    border: 1px solid #161c19;
-    border-radius: 50%;
-    display: none;
-}
+        .chat-unread-dot {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 11px;
+            height: 11px;
+            background: #ff5252;
+            border: 1px solid #161c19;
+            border-radius: 50%;
+            display: none;
+        }
 
-.chat-unread-dot.visible {
-    display: block;
-}
+        .chat-unread-dot.visible {
+            display: block;
+        }
 
-        /* НЕБЛОКУЮЧА МОДАЛКА ЧАТУ СПРАВА ПІД HEADER */
         .chat-popup {
             position: absolute;
             top: 86px;
@@ -411,14 +1118,8 @@
             user-select: text;
         }
 
-        .chat-messages::-webkit-scrollbar {
-            width: 5px;
-        }
-
-        .chat-messages::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 4px;
-        }
+        .chat-messages::-webkit-scrollbar { width: 5px; }
+        .chat-messages::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 4px; }
 
         .chat-msg {
             max-width: 82%;
@@ -573,9 +1274,7 @@
             transition: transform 0.2s;
         }
 
-        .discard-area.active-discard {
-            cursor: pointer;
-        }
+        .discard-area.active-discard { cursor: pointer; }
         .discard-area.active-discard:hover .discard-card-view {
             border-color: #ffffff;
             background: rgba(255, 255, 255, 0.15);
@@ -625,9 +1324,7 @@
             margin: 0 20px;
         }
 
-        .table-area.active-take {
-            cursor: pointer;
-        }
+        .table-area.active-take { cursor: pointer; }
         .table-area.active-take .pair .card {
             box-shadow: 0 6px 16px rgba(255, 255, 255, 0.3);
             border-color: rgba(255, 255, 255, 0.6);
@@ -668,9 +1365,7 @@
             z-index: 50 !important;
         }
 
-        .card.red {
-            color: #c62828;
-        }
+        .card.red { color: #c62828; }
 
         .card.back {
             background: linear-gradient(135deg, #b71c1c 50%, #1a1a1a 50%);
@@ -679,9 +1374,7 @@
             cursor: default;
             box-shadow: 0 4px 10px rgba(0,0,0,0.6);
         }
-        .card.back:hover {
-            transform: none;
-        }
+        .card.back:hover { transform: none; }
 
         .deck-card-back {
             position: absolute;
@@ -760,19 +1453,43 @@
             box-shadow: 0 6px 16px rgba(0,0,0,0.4);
         }
 
-        .modal-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 40;
-        }
+.modal-overlay {
+    position: fixed; /* luchshe fixed, chtoby vsegda pokryvat' ves' viewport */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #1b4d3e 0%, #0d231b 60%, #071410 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 40;
+    overflow: hidden;
+}
+
+.modal-overlay::before {
+    content: "♠ ♣ ♦ ♥ ♠ ♣ ♦ ♥";
+    position: absolute;
+    top: -50px;
+    left: -50px;
+    right: -50px;
+    bottom: -50px;
+    font-size: 120px;
+    color: rgba(255, 255, 255, 0.015);
+    line-height: 1.5;
+    letter-spacing: 50px;
+    z-index: 0;
+    transform: rotate(-15deg);
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.modal-overlay > .modal-card {
+    position: relative;
+    z-index: 1;
+}
 
         .modal-card {
             background: #1a1a1a;
@@ -792,36 +1509,13 @@
             padding-right: 10px;
         }
 
-        .rules-scroll-container::-webkit-scrollbar {
-            width: 6px;
-        }
+        .rules-scroll-container::-webkit-scrollbar { width: 6px; }
+        .rules-scroll-container::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); border-radius: 4px; }
+        .rules-scroll-container::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 4px; }
+        .rules-scroll-container::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.4); }
 
-        .rules-scroll-container::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 4px;
-        }
-
-        .rules-scroll-container::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 4px;
-        }
-
-        .rules-scroll-container::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.4);
-        }
-
-        .modal-card h2 {
-            font-size: 26px;
-            margin-bottom: 12px;
-            color: #ffffff;
-        }
-
-        .modal-card p {
-            font-size: 15px;
-            margin-bottom: 25px;
-            color: #9e9e9e;
-            line-height: 1.4;
-        }
+        .modal-card h2 { font-size: 26px; margin-bottom: 12px; color: #ffffff; }
+        .modal-card p { font-size: 15px; margin-bottom: 25px; color: #9e9e9e; line-height: 1.4; }
 
         .avatar-container {
             position: relative;
@@ -835,11 +1529,7 @@
             box-shadow: 0 4px 10px rgba(0,0,0,0.4);
         }
 
-        .avatar-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+        .avatar-container img { width: 100%; height: 100%; object-fit: cover; }
 
         .avatar-overlay {
             position: absolute;
@@ -858,9 +1548,7 @@
             font-weight: bold;
         }
 
-        .avatar-container:hover .avatar-overlay {
-            opacity: 1;
-        }
+        .avatar-container:hover .avatar-overlay { opacity: 1; }
 
         #toast-container {
             position: fixed;
@@ -982,6 +1670,21 @@
 
     <div id="toast-container"></div>
 
+    <!-- IPHONE-STYLE ВЕРХНЕЕ УВЕДОМЛЕНИЕ О СООБЩЕНИИ (3 СЕКУНДЫ) -->
+    <div id="ios-notif-banner" class="ios-notification" onclick="handleIosNotificationClick()">
+        <div class="ios-notif-avatar">
+            <img id="ios-notif-avatar-img" src="ava.png" alt="Avatar" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'42\' height=\'42\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23888\' stroke-width=\'2\'><path d=\'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\'></path><circle cx=\'12\' cy=\'7\' r=\'4\'></circle></svg>';">
+        </div>
+        <div class="ios-notif-body">
+            <div class="ios-notif-top">
+                <span class="ios-notif-title" id="ios-notif-sender">FOOLCARD Chat</span>
+                <span class="ios-notif-time">зараз</span>
+            </div>
+            <div class="ios-notif-text" id="ios-notif-msg">Нове повідомлення</div>
+        </div>
+    </div>
+
+    <!-- ЭКРАН РЕГИСТРАЦИИ -->
     <div id="auth-screen" class="screen">
         <div class="menu-container">
             <h1>FOOLCARD</h1>
@@ -993,6 +1696,7 @@
         </div>
     </div>
 
+    <!-- ГЛАВНОЕ МЕНЮ (HOME) -->
     <div id="main-menu" class="screen hidden">
         <div class="menu-container">
             <h1>FOOLCARD</h1>
@@ -1002,11 +1706,87 @@
             <div class="menu-buttons">
                 <button onclick="showPlayMenu()">Грати</button>
                 <button onclick="openProfileModal()" style="background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255,255,255,0.15);">Профіль</button>
+                <button class="home-chat-btn" onclick="openSocChatModal()">
+                    <span>Чат</span>
+                    <span id="home-chat-unread-badge" class="home-chat-badge hidden">0</span>
+                </button>
                 <button onclick="openRulesModal(false)" style="background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255,255,255,0.15);">Правила гри</button>
             </div>
         </div>
     </div>
 
+    <!-- МОДАЛКА FOOLCARD CHAT -->
+    <div id="soc-chat-modal" class="soc-modal-overlay hidden">
+        <div class="soc-modal-window">
+            <div class="soc-sidebar">
+                <div class="soc-sidebar-header">
+                    <button class="soc-close-modal-btn" onclick="closeSocChatModal()" title="Закрити чат">✕</button>
+                    <h2>FOOLCARD Chat</h2>
+                </div>
+
+                <div class="soc-search-box">
+                    <input type="text" id="soc-peer-search" maxlength="20" placeholder="Нік друга..." onkeydown="if(event.key==='Enter') socConnectToPeer()" autocomplete="off" />
+                    <button class="soc-connect-btn" onclick="socConnectToPeer()">Пошук</button>
+                </div>
+
+                <div class="soc-chats-list" id="soc-chats-list"></div>
+                <div class="soc-empty-list" id="soc-empty-list">НЕМАЄ ЧАТІВ</div>
+            </div>
+
+            <div class="soc-main">
+                <div id="soc-active-chat-view" class="hidden" style="display: flex; flex-direction: column; height: 100%;">
+                    <div class="soc-chat-header">
+                        <!-- Ник собеседника по середине шапки -->
+                        <div class="soc-peer-pill">
+                            <div class="soc-peer-pill-avatar">
+                                <img id="soc-active-avatar" src="ava.png" alt="Avatar" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'34\' height=\'34\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23888\' stroke-width=\'2\'><path d=\'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\'></path><circle cx=\'12\' cy=\'7\' r=\'4\'></circle></svg>';">
+                                <span class="soc-status-dot" id="soc-active-status-dot"></span>
+                            </div>
+                            <span class="soc-peer-pill-name" id="soc-active-nick">User</span>
+                        </div>
+
+                        <button class="soc-invite-play-btn" id="soc-invite-play-btn" onclick="sendGameInviteInChat()">
+                            Грати
+                        </button>
+                    </div>
+
+                    <div class="soc-messages-area" id="soc-messages-area"></div>
+
+                    <div class="soc-input-bar-wrap" id="soc-input-bar-wrap">
+                        <div id="soc-emoji-pool" class="soc-emoji-pool hidden">
+                            <button type="button" class="soc-pool-emoji-btn" onclick="insertSocEmoji('😂')">😂</button>
+                            <button type="button" class="soc-pool-emoji-btn" onclick="insertSocEmoji('😎')">😎</button>
+                            <button type="button" class="soc-pool-emoji-btn" onclick="insertSocEmoji('😭')">😭</button>
+                            <button type="button" class="soc-pool-emoji-btn" onclick="insertSocEmoji('🔥')">🔥</button>
+                            <button type="button" class="soc-pool-emoji-btn" onclick="insertSocEmoji('👍')">👍</button>
+                            <button type="button" class="soc-pool-emoji-btn" onclick="insertSocEmoji('🤡')">🤡</button>
+                            <button type="button" class="soc-pool-emoji-btn" onclick="insertSocEmoji('❤️')">❤️</button>
+                            <button type="button" class="soc-pool-emoji-btn" onclick="insertSocEmoji('♠')">♠</button>
+                            <button type="button" class="soc-pool-emoji-btn" onclick="insertSocEmoji('♣')">♣</button>
+                            <button type="button" class="soc-pool-emoji-btn" onclick="insertSocEmoji('♦')">♦</button>
+                            <button type="button" class="soc-pool-emoji-btn" onclick="insertSocEmoji('♥')">♥</button>
+                            <button type="button" class="soc-pool-emoji-btn" onclick="insertSocEmoji('GG')">GG</button>
+                        </div>
+
+                        <div class="soc-input-bar">
+                            <button type="button" id="soc-emoji-toggle-btn" class="soc-circle-btn soc-emoji-img-btn" onclick="toggleSocEmojiPool(event)" title="Emoji">
+    <img src="emoji.png" alt="Emoji" />
+</button>
+                            <input type="text" id="soc-msg-input" maxlength="500" placeholder="Повідомлення..." oninput="socHandleTypingInput()" onkeydown="if(event.key==='Enter') socSendText()" autocomplete="off" />
+                            <button type="button" class="soc-circle-btn" onclick="socSendText()" title="Надіслати">➤</button>
+                        </div>
+                    </div>
+                    <input type="file" id="soc-file-input" accept="image/*" hidden onchange="socSendImage(this.files[0]); this.value='';">
+                </div>
+
+                <div id="soc-no-chat-view" class="soc-no-chat-selected">
+                    ОБЕРІТЬ АБО ЗНАЙДІТЬ ЧАТ
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- МЕНЮ ИГРЫ (СОЗДАТЬ / ПОДКЛЮЧИТЬСЯ) -->
     <div id="play-menu" class="screen hidden">
         <div class="menu-container">
             <div class="tabs-header">
@@ -1035,6 +1815,7 @@
         </div>
     </div>
 
+    <!-- МОДАЛКА ПРОФИЛЯ -->
     <div id="profile-modal" class="modal-overlay hidden">
         <div class="modal-card">
             <div class="profile-hover-card-1" style="margin-bottom: 12px;">
@@ -1059,6 +1840,7 @@
         </div>
     </div>
 
+    <!-- МОДАЛКА ПРАВИЛ -->
     <div id="rules-modal" class="modal-overlay hidden">
         <div class="modal-card" style="max-width: 480px; text-align: left;">
             <h2 class="info-hover-card-1" style="text-align: center; margin-bottom: 15px;">Правила та інструкція</h2>
@@ -1068,8 +1850,8 @@
                     <p><strong>Як підключитися та зіграти з другом:</strong></p>
                     <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
                         <li><strong>Реєстрація:</strong> При першому вході введіть свій унікальний нікнейм (від 3 до 20 символів).</li>
-                        <li><strong>Створення кімнати:</strong> На головному меню натисніть <strong>«Грати»</strong>, оберіть вкладку <strong>«Створити»</strong>. Ваш нікнейм слугуватиме кодом для підключення. Повідомте його другу.</li>
-                        <li><strong>Підключення:</strong> Ваш друг на своєму екрані має перейти у вкладку <strong>«Підключитися»</strong>, ввести ваш нікнейм у поле вводу та натиснути <strong>«Грати»</strong>.</li>
+                        <li><strong>Чат і запрошення:</strong> Натисніть <strong>«Чат»</strong> на головному екрані, знайдіть друга за нікнеймом і натисніть <strong>«Запросити грати»</strong> прямо в переписці.</li>
+                        <li><strong>Створення кімнати вручну:</strong> Натисніть <strong>«Грати»</strong>, оберіть вкладку <strong>«Створити»</strong> або <strong>«Підключитися»</strong> за ніком друга.</li>
                     </ul>
                     <p><strong>Кнопки та інтерфейс (що до чого):</strong></p>
                     <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
@@ -1093,7 +1875,7 @@
                         Забороняється продавати, поширювати, заявляти про право власності або використовувати цю онлайн гру з комерційною метою чи для надання платних послуг.<br><br>
                         Ця онлайн гра надається на умовах «як є», без жодних гарантій.<br><br>
                         Усі авторські права та права інтелектуальної власності належать solix.<br><br>
-                        <b>Версія гри:</b> v1.98
+                        <b>Версія гри:</b> v2.0
                     </div>
 
                     <p style="text-align: right; font-size: 12px; color: #888; margin-top: 10px;">signed by solix©</p>
@@ -1106,6 +1888,7 @@
         </div>
     </div>
 
+    <!-- ИГРОВОЙ ЭКРАН -->
     <div id="game-screen" class="screen hidden">
         <header>
             <div class="player-hud" id="opponent-hud">
@@ -1120,14 +1903,12 @@
 
             <div class="game-info" id="game-status">Гра почалася!</div>
 
-            <!-- КНОПКА ЧАТУ СПРАВА В HEADER -->
-<button class="chat-toggle-btn" onclick="toggleChat()">
-    Чат
-    <span class="chat-unread-dot" id="chat-unread-dot"></span>
-</button>
+            <button class="chat-toggle-btn" onclick="toggleChat()">
+                Чат
+                <span class="chat-unread-dot" id="chat-unread-dot"></span>
+            </button>
         </header>
 
-        <!-- МОДАЛОЧКА ЧАТУ ПІД HEADER СПРАВА -->
         <div id="chat-popup" class="chat-popup hidden">
             <div class="chat-popup-header">
                 <span>Чат з гравцем</span>
@@ -1181,6 +1962,7 @@
         </div>
     </div>
 
+    <!-- МЕНЮ ПАУЗЫ -->
     <div id="pause-modal" class="modal-overlay hidden">
         <div class="modal-card">
             <div class="info-hover-card-1" style="margin-bottom: 15px;">
@@ -1196,6 +1978,7 @@
         </div>
     </div>
 
+    <!-- КОНЕЦ ИГРЫ -->
     <div id="game-over-modal" class="modal-overlay hidden">
         <div class="modal-card">
             <h2 id="modal-title">Перемога!</h2>
@@ -1204,7 +1987,7 @@
         </div>
     </div>
 
-    <script>
+<script>
         const suits = ['♠', '♣', '♦', '♥'];
         const values = ['6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
         const rankValue = {'6':6, '7':7, '8':8, '9':9, '10':10, 'J':11, 'Q':12, 'K':13, 'A':14};
@@ -1231,17 +2014,727 @@
 
         let rulesOpenedFromPause = false;
 
+        /* =========================================================
+           FOOLCARD CHAT ENGINE (P2P ЧАТ НА ГЛАВНОМ ЭКРАНЕ)
+           ========================================================= */
+        let socPeer = null;
+        let socChats = new Map();
+        let socCurrentPeerId = null;
+        let socTypingTimeout = null;
+        let socPeerTyping = false;
+        let iosNotifTimeout = null;
+        let iosNotifTargetPeerId = null;
+
+        const DEFAULT_AVA_SVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'><path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'></path><circle cx='12' cy='7' r='4'></circle></svg>";
+
+        function getChatLastPreview(chat) {
+            if (chat && Array.isArray(chat.history) && chat.history.length > 0) {
+                return chat.lastMsg || 'Новий чат';
+            }
+            return 'Новий чат';
+        }
+
+        function initSocChatService() {
+            if (!myNickname) return;
+            loadSocChatsFromStorage();
+            updateHomeChatBadge();
+
+            if (socPeer && !socPeer.destroyed) return;
+
+            const socPeerId = 'fc-soc-' + myNickname.toLowerCase();
+            socPeer = new Peer(socPeerId);
+
+            socPeer.on('open', () => {
+                for (const [peerKey, chat] of socChats.entries()) {
+                    if (peerKey !== myNickname.toLowerCase() && (!chat.conn || !chat.conn.open)) {
+                        const c = socPeer.connect('fc-soc-' + peerKey);
+                        chat.conn = c;
+                        setupSocConnection(peerKey, c);
+                    }
+                }
+                renderSocChatsList();
+            });
+
+            socPeer.on('connection', (incomingConn) => {
+                const rawId = incomingConn.peer || '';
+                const peerKey = rawId.replace(/^fc-soc-/, '').toLowerCase();
+                if (!peerKey) return;
+
+                if (!socChats.has(peerKey)) {
+                    socChats.set(peerKey, {
+                        nick: peerKey,
+                        displayNick: peerKey,
+                        avatar: myAvatar ? 'ava.png' : DEFAULT_AVA_SVG,
+                        status: 'online',
+                        conn: incomingConn,
+                        unread: 0,
+                        lastMsg: 'Новий чат',
+                        history: []
+                    });
+                    saveSocChatsToStorage();
+                } else {
+                    const existing = socChats.get(peerKey);
+                    existing.conn = incomingConn;
+                    existing.status = 'online';
+                    if (!existing.history || existing.history.length === 0) {
+                        existing.lastMsg = 'Новий чат';
+                    }
+                }
+
+                setupSocConnection(peerKey, incomingConn);
+                renderSocChatsList();
+            });
+
+            socPeer.on('error', (err) => {
+                console.warn('FOOLCARD Chat Peer warning:', err);
+            });
+        }
+
+        function setupSocConnection(peerKey, connection) {
+            const chat = socChats.get(peerKey);
+            if (!chat) return;
+            chat.conn = connection;
+
+            connection.on('open', () => {
+                chat.status = 'online';
+                connection.send({
+                    type: 'SOC_PROFILE',
+                    nick: myNickname,
+                    avatar: myAvatar
+                });
+                saveSocChatsToStorage();
+                renderSocChatsList();
+                if (socCurrentPeerId === peerKey) updateSocHeaderStatus();
+            });
+
+            connection.on('data', (data) => {
+                const targetChat = socChats.get(peerKey);
+                if (!targetChat) return;
+
+                if (data.type === 'SOC_PROFILE') {
+                    targetChat.displayNick = data.nick || peerKey;
+                    if (data.avatar) targetChat.avatar = data.avatar;
+                    targetChat.status = 'online';
+                    saveSocChatsToStorage();
+                    renderSocChatsList();
+                    if (socCurrentPeerId === peerKey) updateSocHeaderStatus();
+                } else if (data.type === 'SOC_MSG' || data.type === 'SOC_IMG') {
+                    socPeerTyping = false;
+                    const msgObj = {
+                        id: data.id || ('m_' + Date.now() + Math.random()),
+                        side: 'other',
+                        type: data.type === 'SOC_IMG' ? 'image' : 'text',
+                        content: data.content,
+                        time: Date.now()
+                    };
+                    targetChat.history.push(msgObj);
+                    if (targetChat.history.length > 60) targetChat.history.shift();
+                    targetChat.lastMsg = msgObj.type === 'image' ? '📷 Фото' : msgObj.content;
+
+                    const isModalOpen = !document.getElementById('soc-chat-modal').classList.contains('hidden');
+                    if (isModalOpen && socCurrentPeerId === peerKey) {
+                        renderSocMessages(peerKey);
+                    } else {
+                        targetChat.unread = (targetChat.unread || 0) + 1;
+                        if (!isModalOpen) {
+                            triggerIosNotification(
+                                peerKey,
+                                targetChat.displayNick,
+                                targetChat.avatar,
+                                msgObj.type === 'image' ? 'Надіслав(ла) фото' : msgObj.content
+                            );
+                        }
+                    }
+                    saveSocChatsToStorage();
+                    renderSocChatsList();
+                    updateHomeChatBadge();
+                } else if (data.type === 'SOC_TYPING') {
+                    if (socCurrentPeerId === peerKey) {
+                        socPeerTyping = !!data.isTyping;
+                        renderSocMessages(peerKey);
+                    }
+                } else if (data.type === 'GAME_INVITE') {
+                    const inviteMsg = {
+                        id: data.inviteId,
+                        side: 'other',
+                        type: 'invite',
+                        inviteId: data.inviteId,
+                        hostNick: data.hostNick,
+                        status: 'pending',
+                        time: Date.now()
+                    };
+                    targetChat.history.push(inviteMsg);
+                    targetChat.lastMsg = '♠ Запрошення в гру';
+
+                    const isModalOpen = !document.getElementById('soc-chat-modal').classList.contains('hidden');
+                    if (isModalOpen && socCurrentPeerId === peerKey) {
+                        renderSocMessages(peerKey);
+                    } else {
+                        targetChat.unread = (targetChat.unread || 0) + 1;
+                        if (!isModalOpen) {
+                            triggerIosNotification(
+                                peerKey,
+                                targetChat.displayNick,
+                                targetChat.avatar,
+                                '♠ Запрошує вас зіграти в Дурака!'
+                            );
+                        }
+                    }
+                    saveSocChatsToStorage();
+                    renderSocChatsList();
+                    updateHomeChatBadge();
+                } else if (data.type === 'GAME_INVITE_RESPONSE') {
+                    const inv = targetChat.history.find(m => m.type === 'invite' && m.inviteId === data.inviteId);
+                    if (inv) {
+                        inv.status = data.accepted ? 'accepted' : 'declined';
+                        saveSocChatsToStorage();
+                        if (socCurrentPeerId === peerKey) renderSocMessages(peerKey);
+                    }
+
+                    if (data.accepted) {
+                        showToast(`${targetChat.displayNick} прийняв(ла) запрошення!`);
+                        closeSocChatModal();
+                        launchHostGameFromChatInvite(peerKey, connection);
+                    } else {
+                        showToast(`${targetChat.displayNick} відхилив(ла) запрошення.`);
+                    }
+                } else if (data.type === 'GAME_HOST_READY') {
+                    closeSocChatModal();
+                    document.getElementById('main-menu').classList.add('hidden');
+                    document.getElementById('room-code-input').value = data.hostNick;
+                    connectToGame();
+                }
+            });
+
+            connection.on('close', () => {
+                const targetChat = socChats.get(peerKey);
+                if (targetChat) {
+                    targetChat.status = 'offline';
+                    saveSocChatsToStorage();
+                    renderSocChatsList();
+                    if (socCurrentPeerId === peerKey) updateSocHeaderStatus();
+                }
+            });
+        }
+
+        function openSocChatModal(preselectPeerId = null) {
+            document.getElementById('soc-chat-modal').classList.remove('hidden');
+            renderSocChatsList();
+            if (preselectPeerId && socChats.has(preselectPeerId)) {
+                selectSocChat(preselectPeerId);
+            } else if (socCurrentPeerId && socChats.has(socCurrentPeerId)) {
+                selectSocChat(socCurrentPeerId);
+            }
+        }
+
+        function closeSocChatModal() {
+            closeSocEmojiPool();
+            document.getElementById('soc-chat-modal').classList.add('hidden');
+            socPeerTyping = false;
+            updateHomeChatBadge();
+        }
+
+        function toggleSocEmojiPool(event) {
+            if (event) event.stopPropagation();
+            const pool = document.getElementById('soc-emoji-pool');
+            const btn = document.getElementById('soc-emoji-toggle-btn');
+            if (!pool || !btn) return;
+            const willOpen = pool.classList.contains('hidden');
+            pool.classList.toggle('hidden', !willOpen);
+            btn.classList.toggle('active', willOpen);
+        }
+
+        function closeSocEmojiPool() {
+            const pool = document.getElementById('soc-emoji-pool');
+            const btn = document.getElementById('soc-emoji-toggle-btn');
+            if (pool) pool.classList.add('hidden');
+            if (btn) btn.classList.remove('active');
+        }
+
+        function insertSocEmoji(emoji) {
+            const input = document.getElementById('soc-msg-input');
+            if (!input) return;
+            input.value += emoji;
+            input.focus();
+            socHandleTypingInput();
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrap = document.getElementById('soc-input-bar-wrap');
+            if (wrap && !wrap.contains(e.target)) {
+                closeSocEmojiPool();
+            }
+        });
+
+        function deselectSocChat() {
+            closeSocEmojiPool();
+            socCurrentPeerId = null;
+            socPeerTyping = false;
+            document.getElementById('soc-active-chat-view').classList.add('hidden');
+            document.getElementById('soc-active-chat-view').style.display = 'none';
+            document.getElementById('soc-no-chat-view').classList.remove('hidden');
+            renderSocChatsList();
+        }
+
+        function socConnectToPeer() {
+            const input = document.getElementById('soc-peer-search');
+            const rawNick = input.value.trim();
+            if (rawNick.length < 3) {
+                showToast('Введіть нікнейм друга (від 3 символів)');
+                return;
+            }
+            const peerKey = rawNick.toLowerCase();
+            if (peerKey === myNickname.toLowerCase()) {
+                showToast('Ви не можете написати самому собі');
+                return;
+            }
+
+            if (socChats.has(peerKey)) {
+                input.value = '';
+                selectSocChat(peerKey);
+                return;
+            }
+
+            const connOut = socPeer.connect('fc-soc-' + peerKey);
+            socChats.set(peerKey, {
+                nick: peerKey,
+                displayNick: rawNick,
+                avatar: DEFAULT_AVA_SVG,
+                status: 'connecting',
+                conn: connOut,
+                unread: 0,
+                lastMsg: 'Новий чат',
+                history: []
+            });
+            saveSocChatsToStorage();
+            setupSocConnection(peerKey, connOut);
+            input.value = '';
+            renderSocChatsList();
+            selectSocChat(peerKey);
+        }
+
+        function selectSocChat(peerKey) {
+            const chat = socChats.get(peerKey);
+            if (!chat) return;
+
+            closeSocEmojiPool();
+            socCurrentPeerId = peerKey;
+            socPeerTyping = false;
+            chat.unread = 0;
+
+            if ((!chat.conn || !chat.conn.open) && socPeer && !socPeer.destroyed) {
+                const c = socPeer.connect('fc-soc-' + peerKey);
+                chat.conn = c;
+                setupSocConnection(peerKey, c);
+            }
+
+            saveSocChatsToStorage();
+            updateHomeChatBadge();
+            renderSocChatsList();
+
+            document.getElementById('soc-no-chat-view').classList.add('hidden');
+            const activeView = document.getElementById('soc-active-chat-view');
+            activeView.classList.remove('hidden');
+            activeView.style.display = 'flex';
+
+            updateSocHeaderStatus();
+            renderSocMessages(peerKey);
+            setTimeout(() => document.getElementById('soc-msg-input').focus(), 50);
+        }
+
+        function updateSocHeaderStatus() {
+            const chat = socChats.get(socCurrentPeerId);
+            if (!chat) return;
+            document.getElementById('soc-active-nick').innerText = chat.displayNick || chat.nick;
+            document.getElementById('soc-active-avatar').src = chat.avatar || DEFAULT_AVA_SVG;
+            const dot = document.getElementById('soc-active-status-dot');
+            dot.className = 'soc-status-dot ' + (chat.status === 'online' ? 'online' : (chat.status === 'connecting' ? 'connecting' : 'offline'));
+        }
+
+        function removeSocChat(peerKey) {
+            const chat = socChats.get(peerKey);
+            if (chat && chat.conn && chat.conn.open) {
+                try { chat.conn.close(); } catch (e) {}
+            }
+            socChats.delete(peerKey);
+            saveSocChatsToStorage();
+
+            if (socCurrentPeerId === peerKey) {
+                deselectSocChat();
+            } else {
+                renderSocChatsList();
+            }
+            updateHomeChatBadge();
+        }
+
+        function renderSocChatsList() {
+            const listEl = document.getElementById('soc-chats-list');
+            const emptyEl = document.getElementById('soc-empty-list');
+            listEl.innerHTML = '';
+
+            if (socChats.size === 0) {
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+            emptyEl.classList.add('hidden');
+
+            for (const [peerKey, chat] of socChats.entries()) {
+                const item = document.createElement('div');
+                item.className = 'soc-chat-item' + (socCurrentPeerId === peerKey ? ' active' : '');
+                item.onclick = () => selectSocChat(peerKey);
+
+                const statusCls = chat.status === 'online' ? 'online' : (chat.status === 'connecting' ? 'connecting' : 'offline');
+                const previewText = getChatLastPreview(chat);
+
+                item.innerHTML = `
+                    <div class="soc-chat-item-left">
+                        <div class="soc-chat-avatar">
+                            <img src="${chat.avatar || DEFAULT_AVA_SVG}" onerror="this.src='${DEFAULT_AVA_SVG}'">
+                            <span class="soc-status-dot ${statusCls}"></span>
+                        </div>
+                        <div class="soc-chat-meta">
+                            <div class="soc-chat-nick">${escapeSocHtml(chat.displayNick || chat.nick)}</div>
+                            <div class="soc-chat-last">${escapeSocHtml(previewText)}</div>
+                        </div>
+                        ${chat.unread > 0 ? `<div class="soc-unread-pill">${chat.unread}</div>` : ''}
+                    </div>
+                    <button class="soc-remove-chat-btn" onclick="event.stopPropagation(); removeSocChat('${peerKey}')" title="Видалити чат">✕</button>
+                `;
+                listEl.appendChild(item);
+            }
+        }
+
+        function renderSocMessages(peerKey) {
+            const area = document.getElementById('soc-messages-area');
+            const chat = socChats.get(peerKey);
+            if (!chat) return;
+
+            area.innerHTML = '';
+
+            chat.history.forEach(msg => {
+                const bubble = document.createElement('div');
+                bubble.className = 'soc-msg ' + (msg.side === 'my' ? 'my' : 'other');
+
+                const d = new Date(msg.time || Date.now());
+                const timeStr = `${d.getHours().toString().padStart(2,'0')}:${d.getMinutes().toString().padStart(2,'0')}`;
+
+                if (msg.type === 'text') {
+                    const txt = document.createElement('div');
+                    txt.innerText = msg.content;
+                    bubble.appendChild(txt);
+                } else if (msg.type === 'image') {
+                    const img = document.createElement('img');
+                    img.src = msg.content;
+                    bubble.appendChild(img);
+                } else if (msg.type === 'invite') {
+                    const card = document.createElement('div');
+                    card.className = 'game-invite-card';
+
+                    if (msg.side === 'my') {
+                        let statusText = 'Очікування відповіді друга...';
+                        if (msg.status === 'accepted') statusText = '✔ Запрошення прийнято!';
+                        if (msg.status === 'declined') statusText = '✖ Запрошення відхилено';
+                        card.innerHTML = `
+                            <div class="game-invite-title">♠ Запрошення в гру</div>
+                            <div class="game-invite-sub">Ви запросили ${escapeSocHtml(chat.displayNick)} зіграти в Дурака.</div>
+                            <div class="invite-status-label">${statusText}</div>
+                        `;
+                    } else {
+                        if (msg.status === 'pending') {
+                            card.innerHTML = `
+                                <div class="game-invite-title">♠ Запрошення в гру</div>
+                                <div class="game-invite-sub">${escapeSocHtml(chat.displayNick)} запрошує вас зіграти в Дурака!</div>
+                                <div class="game-invite-actions">
+                                    <button class="invite-accept-btn" onclick="respondToGameInvite('${peerKey}', '${msg.inviteId}', true)">Прийняти</button>
+                                    <button class="invite-decline-btn" onclick="respondToGameInvite('${peerKey}', '${msg.inviteId}', false)">Відхилити</button>
+                                </div>
+                            `;
+                        } else {
+                            const resText = msg.status === 'accepted' ? '✔ Ви прийняли запрошення' : '✖ Ви відхилили запрошення';
+                            card.innerHTML = `
+                                <div class="game-invite-title">♠ Запрошення в гру</div>
+                                <div class="invite-status-label">${resText}</div>
+                            `;
+                        }
+                    }
+                    bubble.appendChild(card);
+                }
+
+                const tEl = document.createElement('div');
+                tEl.className = 'soc-msg-time';
+                tEl.innerText = timeStr;
+                bubble.appendChild(tEl);
+
+                area.appendChild(bubble);
+            });
+
+            if (socPeerTyping) {
+                const typ = document.createElement('div');
+                typ.className = 'soc-typing';
+                typ.innerHTML = '<span></span><span></span><span></span>';
+                area.appendChild(typ);
+            }
+
+            area.scrollTop = area.scrollHeight;
+        }
+
+        function socSendText() {
+            if (!socCurrentPeerId) return;
+            const chat = socChats.get(socCurrentPeerId);
+            const input = document.getElementById('soc-msg-input');
+            const text = input.value.trim();
+            if (!text || !chat) return;
+
+            if (!chat.conn || !chat.conn.open) {
+                showToast('Друг зараз не в мережі або підключається...');
+                return;
+            }
+
+            const msgId = 'm_' + Date.now() + Math.random();
+            chat.conn.send({
+                type: 'SOC_MSG',
+                id: msgId,
+                content: text
+            });
+            chat.conn.send({ type: 'SOC_TYPING', isTyping: false });
+
+            chat.history.push({
+                id: msgId,
+                side: 'my',
+                type: 'text',
+                content: text,
+                time: Date.now()
+            });
+            if (chat.history.length > 60) chat.history.shift();
+            chat.lastMsg = text;
+
+            input.value = '';
+            closeSocEmojiPool();
+            saveSocChatsToStorage();
+            renderSocChatsList();
+            renderSocMessages(socCurrentPeerId);
+        }
+
+        function socSendImage(file) {
+            if (!file || !socCurrentPeerId) return;
+            const chat = socChats.get(socCurrentPeerId);
+            if (!chat || !chat.conn || !chat.conn.open) {
+                showToast('Немає активного з\'єднання з другом');
+                return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('Файл занадто великий (макс. 5 МБ)');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const msgId = 'm_' + Date.now() + Math.random();
+                chat.conn.send({
+                    type: 'SOC_IMG',
+                    id: msgId,
+                    content: e.target.result
+                });
+                chat.history.push({
+                    id: msgId,
+                    side: 'my',
+                    type: 'image',
+                    content: e.target.result,
+                    time: Date.now()
+                });
+                chat.lastMsg = '📷 Фото';
+                saveSocChatsToStorage();
+                renderSocChatsList();
+                renderSocMessages(socCurrentPeerId);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function socHandleTypingInput() {
+            if (!socCurrentPeerId) return;
+            const chat = socChats.get(socCurrentPeerId);
+            if (!chat || !chat.conn || !chat.conn.open) return;
+
+            chat.conn.send({ type: 'SOC_TYPING', isTyping: true });
+            if (socTypingTimeout) clearTimeout(socTypingTimeout);
+            socTypingTimeout = setTimeout(() => {
+                if (chat.conn && chat.conn.open) {
+                    chat.conn.send({ type: 'SOC_TYPING', isTyping: false });
+                }
+            }, 1400);
+        }
+
+        function sendGameInviteInChat() {
+            if (!socCurrentPeerId) return;
+            const chat = socChats.get(socCurrentPeerId);
+            if (!chat || !chat.conn || !chat.conn.open) {
+                showToast('Друг не в мережі. Дочекайтеся підключення!');
+                return;
+            }
+
+            const inviteId = 'inv_' + Date.now();
+            chat.conn.send({
+                type: 'GAME_INVITE',
+                inviteId: inviteId,
+                hostNick: myNickname
+            });
+
+            chat.history.push({
+                id: inviteId,
+                side: 'my',
+                type: 'invite',
+                inviteId: inviteId,
+                status: 'pending',
+                time: Date.now()
+            });
+            chat.lastMsg = '♠ Ви запросили грати';
+            saveSocChatsToStorage();
+            renderSocChatsList();
+            renderSocMessages(socCurrentPeerId);
+        }
+
+        function respondToGameInvite(peerKey, inviteId, accepted) {
+            const chat = socChats.get(peerKey);
+            if (!chat) return;
+
+            const inv = chat.history.find(m => m.type === 'invite' && m.inviteId === inviteId);
+            if (inv) {
+                inv.status = accepted ? 'accepted' : 'declined';
+            }
+            saveSocChatsToStorage();
+            renderSocMessages(peerKey);
+
+            if (chat.conn && chat.conn.open) {
+                chat.conn.send({
+                    type: 'GAME_INVITE_RESPONSE',
+                    inviteId: inviteId,
+                    accepted: accepted
+                });
+            }
+
+            if (accepted) {
+                showToast('Прийнято! Очікуємо запуск гри...');
+            }
+        }
+
+        function launchHostGameFromChatInvite(guestPeerKey, socConnection) {
+            document.getElementById('main-menu').classList.add('hidden');
+            document.getElementById('play-menu').classList.remove('hidden');
+            switchTab('create');
+
+            setTimeout(() => {
+                if (socConnection && socConnection.open) {
+                    socConnection.send({
+                        type: 'GAME_HOST_READY',
+                        hostNick: myNickname
+                    });
+                }
+            }, 600);
+        }
+
+        function triggerIosNotification(peerKey, senderName, avatarSrc, text) {
+            const banner = document.getElementById('ios-notif-banner');
+            document.getElementById('ios-notif-sender').innerText = senderName || 'FOOLCARD Chat';
+            document.getElementById('ios-notif-msg').innerText = text;
+            document.getElementById('ios-notif-avatar-img').src = avatarSrc || DEFAULT_AVA_SVG;
+            iosNotifTargetPeerId = peerKey;
+
+            banner.classList.add('show');
+
+            if (iosNotifTimeout) clearTimeout(iosNotifTimeout);
+            iosNotifTimeout = setTimeout(() => {
+                banner.classList.remove('show');
+            }, 3000);
+        }
+
+        function handleIosNotificationClick() {
+            const banner = document.getElementById('ios-notif-banner');
+            banner.classList.remove('show');
+            if (iosNotifTimeout) clearTimeout(iosNotifTimeout);
+            openSocChatModal(iosNotifTargetPeerId);
+        }
+
+        function updateHomeChatBadge() {
+            let totalUnread = 0;
+            for (const chat of socChats.values()) {
+                totalUnread += (chat.unread || 0);
+            }
+            const badge = document.getElementById('home-chat-unread-badge');
+            if (!badge) return;
+            if (totalUnread > 0) {
+                badge.innerText = totalUnread;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function saveSocChatsToStorage() {
+            const obj = {};
+            for (const [k, v] of socChats.entries()) {
+                const safeHistory = Array.isArray(v.history) ? v.history.slice(-30) : [];
+                obj[k] = {
+                    nick: v.nick,
+                    displayNick: v.displayNick,
+                    avatar: v.avatar,
+                    unread: v.unread,
+                    lastMsg: safeHistory.length > 0 ? (v.lastMsg || 'Новий чат') : 'Новий чат',
+                    history: safeHistory
+                };
+            }
+            try {
+                localStorage.setItem('foolcard_soc_chats_' + myNickname.toLowerCase(), JSON.stringify(obj));
+            } catch (e) {}
+        }
+
+        function loadSocChatsFromStorage() {
+            try {
+                const raw = localStorage.getItem('foolcard_soc_chats_' + myNickname.toLowerCase());
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                for (const [k, v] of Object.entries(parsed)) {
+                    const hist = Array.isArray(v.history) ? v.history : [];
+                    socChats.set(k, {
+                        nick: v.nick,
+                        displayNick: v.displayNick || v.nick,
+                        avatar: v.avatar || DEFAULT_AVA_SVG,
+                        status: 'offline',
+                        conn: null,
+                        unread: v.unread || 0,
+                        lastMsg: hist.length > 0 ? (v.lastMsg || 'Новий чат') : 'Новий чат',
+                        history: hist
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function escapeSocHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+        }
+
+        /* =========================================================
+           ИНИЦИАЛИЗАЦИЯ И ОСНОВНАЯ ЛОГИКА ИГРЫ
+           ========================================================= */
         window.onload = () => {
             if (myNickname) {
                 document.getElementById('auth-screen').classList.add('hidden');
                 document.getElementById('welcome-user').innerText = `Вітаємо, ${myNickname}!`;
                 document.getElementById('main-menu').classList.remove('hidden');
+                initSocChatService();
             }
         };
 
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                // Якщо фокус у полі вводу чату — просто знімаємо фокус
+                if (!document.getElementById('soc-chat-modal').classList.contains('hidden')) {
+                    const pool = document.getElementById('soc-emoji-pool');
+                    if (pool && !pool.classList.contains('hidden')) {
+                        closeSocEmojiPool();
+                        return;
+                    }
+                    closeSocChatModal();
+                    return;
+                }
                 if (document.activeElement && document.activeElement.id === 'chat-input') {
                     document.activeElement.blur();
                     return;
@@ -1297,7 +2790,7 @@
             }
         });
 
-        /* --- ЛОГІКА P2P ЧАТУ --- */
+        /* --- ВНУТРИИГРОВОЙ ЧАТ --- */
         function toggleChat() {
             const chatPopup = document.getElementById('chat-popup');
             if (chatPopup.classList.contains('hidden')) {
@@ -1316,7 +2809,6 @@
 
         function insertEmoji(emoji) {
             const input = document.getElementById('chat-input');
-            // Якщо поле пусте — одразу відправляємо емодзі як швидку реакцію, інакше додаємо в текст
             if (input.value.trim() === '') {
                 sendChatMessage(emoji);
             } else {
@@ -1368,7 +2860,6 @@
             messagesBox.appendChild(msgEl);
             messagesBox.scrollTop = messagesBox.scrollHeight;
 
-            // Якщо чат закритий і прийшло повідомлення від суперника — показуємо індикатор
             if (!isMe && document.getElementById('chat-popup').classList.contains('hidden')) {
                 document.getElementById('chat-unread-dot').classList.add('visible');
             }
@@ -1381,7 +2872,6 @@
             document.getElementById('chat-unread-dot').classList.remove('visible');
             closeChat();
         }
-        /* ------------------------ */
 
         function closePauseModal() {
             document.getElementById('pause-modal').classList.add('hidden');
@@ -1506,6 +2996,7 @@
             document.getElementById('auth-screen').classList.add('hidden');
             document.getElementById('welcome-user').innerText = `Вітаємо, ${myNickname}!`;
             document.getElementById('main-menu').classList.remove('hidden');
+            initSocChatService();
         }
 
         function openProfileModal() {
@@ -1537,6 +3028,7 @@
                 return;
             }
 
+            const nickChanged = newNick.toLowerCase() !== myNickname.toLowerCase();
             myNickname = newNick;
             localStorage.setItem('foolcard_nickname', myNickname);
             localStorage.setItem('foolcard_avatar', myAvatar);
@@ -1544,6 +3036,19 @@
             document.getElementById('welcome-user').innerText = `Вітаємо, ${myNickname}!`;
             closeProfileModal();
             showToast("Профіль успішно оновлено!");
+
+            if (nickChanged && socPeer) {
+                socPeer.destroy();
+                socPeer = null;
+                socChats.clear();
+                initSocChatService();
+            } else {
+                for (const chat of socChats.values()) {
+                    if (chat.conn && chat.conn.open) {
+                        chat.conn.send({ type: 'SOC_PROFILE', nick: myNickname, avatar: myAvatar });
+                    }
+                }
+            }
         }
 
         function showToast(message) {
@@ -1702,15 +3207,7 @@
             conn.send({
                 type: 'STATE',
                 state: {
-                    deck,
-                    hostHand,
-                    guestHand,
-                    table,
-                    discardPileCount,
-                    trumpSuit,
-                    trumpCard,
-                    attacker,
-                    defender,
+                    deck, hostHand, guestHand, table, discardPileCount, trumpSuit, trumpCard, attacker, defender,
                     opponentNickname: myNickname,
                     opponentAvatar: myAvatar
                 }
@@ -1750,11 +3247,7 @@
 
             cards.forEach((card, index) => {
                 card.style.zIndex = index;
-                if (index === 0) {
-                    card.style.marginLeft = '0px';
-                } else {
-                    card.style.marginLeft = '10px';
-                }
+                card.style.marginLeft = index === 0 ? '0px' : '10px';
             });
 
             if (cards.length <= 1) return;
@@ -1766,24 +3259,17 @@
                 const exactGap = availableSpaceForGaps / (cards.length - 1);
 
                 cards.forEach((card, index) => {
-                    if (index > 0) {
-                        card.style.marginLeft = `${exactGap}px`;
-                    }
+                    if (index > 0) card.style.marginLeft = `${exactGap}px`;
                 });
             }
         }
 
         function updateUI() {
             const deckCountEl = document.getElementById('deck-count');
-            if (deck.length === 1) {
-                deckCountEl.innerText = "";
-            } else if (deck.length === 2) {
-                deckCountEl.innerText = "2";
-            } else if (deck.length === 0) {
-                deckCountEl.innerText = "0";
-            } else {
-                deckCountEl.innerText = deck.length;
-            }
+            if (deck.length === 1) deckCountEl.innerText = "";
+            else if (deck.length === 2) deckCountEl.innerText = "2";
+            else if (deck.length === 0) deckCountEl.innerText = "0";
+            else deckCountEl.innerText = deck.length;
 
             document.getElementById('discard-count').innerText = discardPileCount;
 
@@ -1797,19 +3283,11 @@
             let myRole = isHost ? 'host' : 'guest';
             let statusText = "";
             if (myRole === attacker) {
-                if (table.length === 0) {
-                    statusText = "Ваш хід: атакуйте суперника.";
-                } else {
-                    statusText = "Можете підкинути карту або натиснути ЛКМ на «Бито».";
-                }
+                statusText = table.length === 0 ? "Ваш хід: атакуйте суперника." : "Можете підкинути карту або натиснути ЛКМ на «Бито».";
             } else {
-                if (table.length === 0) {
-                    statusText = "Суперник ходить, очікуйте...";
-                } else if (table.some(p => p.defense === null)) {
-                    statusText = "Ваш захист! Відбийте карту або натисніть ЛКМ на карти на столі, щоб «Взяти».";
-                } else {
-                    statusText = "Очікування дій суперника...";
-                }
+                if (table.length === 0) statusText = "Суперник ходить, очікуйте...";
+                else if (table.some(p => p.defense === null)) statusText = "Ваш захист! Відбийте карту або натиснути ЛКМ на карти на столі, щоб «Взяти».";
+                else statusText = "Очікування дій суперника...";
             }
             document.getElementById('game-status').innerText = statusText;
 
@@ -1831,17 +3309,13 @@
             }
 
             let oppHTML = '';
-            for (let i = 0; i < oppHand.length; i++) {
-                oppHTML += `<div class="card back">?</div>`;
-            }
+            for (let i = 0; i < oppHand.length; i++) oppHTML += `<div class="card back">?</div>`;
             const oppHandEl = document.getElementById('opponent-hand');
             oppHandEl.innerHTML = oppHTML;
             applyCardOverlap(oppHandEl);
 
             let playerHTML = '';
-            myHand.forEach(card => {
-                playerHTML += renderCard(card);
-            });
+            myHand.forEach(card => { playerHTML += renderCard(card); });
             const playerHandEl = document.getElementById('player-hand');
             playerHandEl.innerHTML = playerHTML;
             applyCardOverlap(playerHandEl);
@@ -1868,19 +3342,11 @@
 
             const discardAreaBox = document.getElementById('discard-area-box');
             const canDiscard = (myRole === attacker && table.length > 0 && table.every(p => p.defense !== null));
-            if (canDiscard) {
-                discardAreaBox.classList.add('active-discard');
-            } else {
-                discardAreaBox.classList.remove('active-discard');
-            }
+            discardAreaBox.classList.toggle('active-discard', canDiscard);
 
             const tableAreaBox = document.getElementById('table-area');
             const canTake = (myRole === defender && table.length > 0 && table.some(p => p.defense === null));
-            if (canTake) {
-                tableAreaBox.classList.add('active-take');
-            } else {
-                tableAreaBox.classList.remove('active-take');
-            }
+            tableAreaBox.classList.toggle('active-take', canTake);
         }
 
         function onCardClick(value, suit) {
@@ -1993,7 +3459,6 @@
                     triggerGameOver("Поразка", "Суперник виявився спритнішим.", "Перемога!");
                 }
             }
-
             return false;
         }
 
@@ -2001,7 +3466,6 @@
             showGameOver(title, desc);
             if (conn) {
                 let enemyTitle = opponentTitle ? opponentTitle : (title === "Перемога!" ? "Поразка" : "Перемога!");
-                
                 conn.send({ 
                     type: 'GAME_OVER', 
                     title: enemyTitle, 
