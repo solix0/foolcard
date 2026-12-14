@@ -421,7 +421,6 @@
             flex-direction: column;
             overflow: hidden;
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            animation: chatSlideUp 0.2s ease;
         }
 
         .soc-sidebar {
@@ -689,51 +688,39 @@
             display: flex;
         }
 
-.soc-chat-header {
-    min-height: 56px;
-    padding: 8px 10px;
-    background: rgba(255, 255, 255, 0.04);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    display: grid;
-    grid-template-columns: 34px minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-}
-
-        .soc-back-btn {
-            width: 34px;
-            height: 34px;
-            padding: 0;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            color: #ffffff;
-            font-size: 15px;
-            display: flex;
+        .soc-chat-header {
+            min-height: 56px;
+            padding: 8px 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: grid;
+            grid-template-columns: 34px minmax(0, 1fr) auto;
             align-items: center;
-            justify-content: center;
-            box-shadow: none;
+            gap: 8px;
             flex-shrink: 0;
         }
 
-        .soc-back-btn:active {
-            background: rgba(255, 255, 255, 0.18);
+        .soc-peer-pill {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(18, 18, 18, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 4px 12px 4px 6px;
+            border-radius: 15px;
+            min-width: 0;
+            max-width: 100%;
+            justify-self: center;
+            width: auto;
+            box-shadow: none;
+            color: #ffffff;
         }
 
-.soc-peer-pill {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    background: rgba(18, 18, 18, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    padding: 4px 12px 4px 6px;
-    border-radius: 15px;
-    min-width: 0;
-    max-width: 100%;
-    justify-self: center;
-}
+        .soc-peer-pill:active {
+            background: rgba(28, 28, 28, 0.88);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
 
         .soc-peer-pill-avatar {
             width: 28px;
@@ -755,14 +742,14 @@
             height: 9px;
         }
 
-.soc-peer-pill-name {
-    font-size: 13px;
-    font-weight: 700;
-    color: #ffffff;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
+        .soc-peer-pill-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
 
         .soc-invite-play-btn {
             margin-left: auto;
@@ -793,33 +780,33 @@
         }
 
         .soc-back-btn {
-    width: 34px;
-    height: 34px;
-    padding: 0;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: none;
-    flex-shrink: 0;
-    margin-left: 4px;
-}
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: none;
+            flex-shrink: 0;
+            margin-left: 4px;
+        }
 
-.soc-back-btn img {
-    width: 18px;
-    height: 18px;
-    object-fit: contain;
-    display: block;
-    pointer-events: none;
-    filter: brightness(0) invert(1); /* прибери цей рядок, якщо back.png вже кольорова/біла */
-}
+        .soc-back-btn img {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+            display: block;
+            pointer-events: none;
+            filter: brightness(0) invert(1);
+        }
 
-.soc-back-btn:active {
-    background: rgba(255, 255, 255, 0.18);
-}
+        .soc-back-btn:active {
+            background: rgba(255, 255, 255, 0.18);
+        }
 
         .soc-messages-area {
             flex: 1;
@@ -832,8 +819,47 @@
             -webkit-overflow-scrolling: touch;
         }
 
+        .soc-msg-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            max-width: 86%;
+        }
+
+        .soc-msg-row.my {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .soc-msg-row.other {
+            align-self: flex-start;
+        }
+
+        .soc-msg-row-avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .soc-msg-row-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .soc-msg-author-inline {
+            font-size: 10px;
+            font-weight: 700;
+            opacity: 0.7;
+            margin-bottom: 2px;
+        }
+
         .soc-msg {
-            max-width: 82%;
+            max-width: 100%;
             padding: 9px 12px;
             border-radius: 14px;
             font-size: 14px;
@@ -848,7 +874,6 @@
         }
 
         .soc-msg.my {
-            align-self: flex-end;
             background: #ffffff;
             color: #121212;
             border-bottom-right-radius: 4px;
@@ -856,7 +881,6 @@
         }
 
         .soc-msg.other {
-            align-self: flex-start;
             background: rgba(18, 18, 18, 0.88);
             border: 1px solid rgba(255, 255, 255, 0.12);
             color: #f0f0f0;
@@ -1319,8 +1343,40 @@
             border-radius: 4px;
         }
 
+        .chat-msg-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            max-width: 88%;
+        }
+
+        .chat-msg-row.me {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .chat-msg-row.opp {
+            align-self: flex-start;
+        }
+
+        .chat-msg-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: #111;
+        }
+
+        .chat-msg-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
         .chat-msg {
-            max-width: 82%;
+            max-width: 100%;
             padding: 7px 10px;
             border-radius: 10px;
             font-size: 13px;
@@ -1331,14 +1387,12 @@
         }
 
         .chat-msg.me {
-            align-self: flex-end;
             background: #ffffff;
             color: #121212;
             border-bottom-right-radius: 3px;
         }
 
         .chat-msg.opp {
-            align-self: flex-start;
             background: rgba(255, 255, 255, 0.12);
             color: #f0f0f0;
             border-bottom-left-radius: 3px;
@@ -1672,58 +1726,538 @@
             box-shadow: 0 6px 16px rgba(0,0,0,0.4);
         }
 
-.modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(circle at center, #1b4d3e 0%, #0d231b 60%, #071410 100%);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 40;
-    padding: 15px;
-    overflow: hidden;
-}
+        /* =========================================================
+           СТАТИСТИКА, ІСТОРІЯ ІГОР ТА ПЕРЕГЛЯД ПАРТІЇ (MOBILE)
+           ========================================================= */
+        .stats-row-3 {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
 
-.modal-overlay::before {
-    content: "♠ ♣ ♦ ♥ ♠ ♣ ♦ ♥";
-    position: absolute;
-    top: -50px;
-    left: -50px;
-    right: -50px;
-    bottom: -50px;
-    font-size: 80px;
-    color: rgba(255, 255, 255, 0.015);
-    line-height: 1.5;
-    letter-spacing: 30px;
-    z-index: 0;
-    transform: rotate(-15deg);
-    pointer-events: none;
-    white-space: nowrap;
-}
+        .stats-col {
+            flex: 1;
+            text-align: center;
+        }
 
-.modal-overlay > .modal-card {
-    position: relative;
-    z-index: 1;
-}
+        .stats-col-num {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.15;
+        }
+
+        .stats-col-lbl {
+            font-size: 11px;
+            color: #9e9e9e;
+            margin-top: 3px;
+        }
+
+        .stats-extra-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #cfd8dc;
+            padding: 2px 0;
+        }
+
+        .stats-extra-line strong {
+            color: #ffffff;
+        }
+
+        .match-history-section {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .match-history-heading {
+            font-size: 12px;
+            font-weight: 700;
+            color: #e0e0e0;
+        }
+
+        .match-history-list {
+            max-height: 145px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .match-history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 9px;
+            background: rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .match-history-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .match-history-opp {
+            color: #ffffff;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .match-history-meta {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .match-history-outcome {
+            font-weight: 700;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+
+        .match-history-outcome.win {
+            color: #a5f3c4;
+            background: rgba(46, 204, 113, 0.16);
+        }
+
+        .match-history-outcome.loss {
+            color: #ffb4ac;
+            background: rgba(231, 76, 60, 0.16);
+        }
+
+        .match-history-outcome.draw {
+            color: #cfd8dc;
+            background: rgba(144, 164, 174, 0.18);
+        }
+
+        .match-history-time {
+            font-size: 10px;
+            color: #78909c;
+        }
+
+        .match-watch-btn {
+            width: auto;
+            padding: 4px 7px;
+            font-size: 10px;
+            font-weight: 700;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: none;
+            line-height: 1.2;
+        }
+
+        .match-watch-btn:active {
+            background: #ffffff;
+            color: #121212;
+        }
+
+        .match-history-empty {
+            text-align: center;
+            color: #78909c;
+            font-size: 12px;
+            padding: 12px 6px;
+        }
+
+        .replay-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 75;
+            padding: 10px;
+        }
+
+        .player-stats-card {
+            background: #1a1a1a;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 20px 18px;
+            width: 100%;
+            max-width: 390px;
+            max-height: 88dvh;
+            overflow-y: auto;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .player-stats-avatar-wrap {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            background: #0d1411;
+        }
+
+        .player-stats-avatar-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .player-stats-nick {
+            font-size: 20px;
+            font-weight: 800;
+            color: #ffffff;
+            word-break: break-word;
+        }
+
+        .player-stats-sub {
+            font-size: 12px;
+            color: #90a4ae;
+            margin-top: -6px;
+        }
+
+        .player-stats-recent {
+            text-align: left;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .player-stats-recent-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #b0bec5;
+        }
+
+        .player-stats-recent-list {
+            max-height: 140px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .replay-modal-card {
+            background: #141a18;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            padding: 14px;
+            width: 100%;
+            max-width: 540px;
+            max-height: 92dvh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.85);
+            text-align: left;
+        }
+
+        .replay-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .replay-title-group h2 {
+            font-size: 16px;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+
+        .replay-subtitle {
+            font-size: 11px;
+            color: #90a4ae;
+        }
+
+        .replay-close-btn {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            font-size: 13px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .replay-stage {
+            background: radial-gradient(circle at center, #1b4d3e 0%, #0d231b 65%, #071410 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .replay-row-label {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 3px;
+        }
+
+        .replay-cards-strip {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 5px;
+            min-height: 76px;
+            padding: 5px 6px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 8px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .replay-middle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            min-height: 92px;
+        }
+
+        .replay-side-info {
+            min-width: 68px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 6px;
+            font-size: 11px;
+            color: #cfd8dc;
+            flex-shrink: 0;
+        }
+
+        .replay-side-info strong {
+            display: block;
+            font-size: 15px;
+            color: #ffffff;
+            margin-top: 2px;
+        }
+
+        .replay-table {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            min-height: 88px;
+            padding: 4px;
+        }
+
+        .replay-mini-card {
+            width: 48px;
+            height: 70px;
+            font-size: 11px;
+            padding: 4px;
+            flex-shrink: 0;
+        }
+
+        .replay-mini-card:active {
+            transform: none;
+        }
+
+        .replay-pair {
+            display: flex;
+            position: relative;
+            margin-right: 10px;
+        }
+
+        .replay-pair .replay-mini-card:nth-child(2) {
+            position: absolute;
+            left: 11px;
+            top: 7px;
+            z-index: 2;
+        }
+
+        .replay-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 8px 10px;
+        }
+
+        .replay-btn-group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .replay-ctrl-btn {
+            width: auto;
+            padding: 7px 13px;
+            font-size: 13px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: none;
+        }
+
+        .replay-ctrl-btn.primary {
+            background: #ffffff;
+            color: #121212;
+            border-color: #ffffff;
+        }
+
+        .replay-scrubber-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .replay-scrubber-wrap input[type="range"] {
+            flex: 1;
+            accent-color: #ffffff;
+        }
+
+        .replay-counter {
+            font-size: 11px;
+            color: #cfd8dc;
+            white-space: nowrap;
+            font-weight: 600;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #1b4d3e 0%, #0d231b 60%, #071410 100%);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 40;
+            padding: 15px;
+            overflow: hidden;
+        }
+
+        .modal-overlay::before {
+            content: "♠ ♣ ♦ ♥ ♠ ♣ ♦ ♥";
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            right: -50px;
+            bottom: -50px;
+            font-size: 80px;
+            color: rgba(255, 255, 255, 0.015);
+            line-height: 1.5;
+            letter-spacing: 30px;
+            z-index: 0;
+            transform: rotate(-15deg);
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        #pause-modal.modal-overlay,
+        #game-over-modal.modal-overlay {
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        #pause-modal.modal-overlay::before,
+        #game-over-modal.modal-overlay::before {
+            display: none;
+            content: none;
+        }
+
+        .modal-overlay > .modal-card {
+            position: relative;
+            z-index: 1;
+        }
 
         .modal-card {
             background: #1a1a1a;
-            padding: 25px 20px;
+            padding: 22px 18px;
             border-radius: 14px;
             text-align: center;
             box-shadow: 0 15px 35px rgba(0,0,0,0.7);
             border: 1px solid rgba(255,255,255,0.1);
-            max-width: 380px;
+            max-width: 390px;
             width: 100%;
-            max-height: 90vh;
+            max-height: 90dvh;
             display: flex;
             flex-direction: column;
         }
+
+
+#profile-modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    inset: 0;
+    width: 100%;
+    max-width: 100vw;
+    height: 100%;
+    min-height: 100dvh;
+    padding: 15px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+#profile-modal.hidden {
+    display: none !important;
+}
+
+#profile-modal .modal-card,
+#profile-modal .profile-modal-scroll {
+    position: relative;
+    left: auto;
+    right: auto;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 390px;
+    transform: none;
+    box-sizing: border-box;
+}
 
         .rules-scroll-container {
             max-height: 50vh;
@@ -1897,12 +2431,12 @@
 
     <!-- IPHONE-STYLE ВЕРХНЄ СПОВІЩЕННЯ ПРО ПОВІДОМЛЕННЯ (3 СЕКУНДИ) -->
     <div id="ios-notif-banner" class="ios-notification" onclick="handleIosNotificationClick()">
-        <div class="ios-notif-avatar">
-            <img id="ios-notif-avatar-img" src="ava.png" alt="Avatar" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'40\' height=\'40\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23888\' stroke-width=\'2\'><path d=\'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\'></path><circle cx=\'12\' cy=\'7\' r=\'4\'></circle></svg>';">
+        <div class="ios-notif-avatar" onclick="event.stopPropagation(); openPlayerStatsFromNotif()">
+            <img id="ios-notif-avatar-img" src="ava.png" alt="Avatar" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%2740%27 height=%2740%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23888%27 stroke-width=%272%27><path d=%27M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2%27></path><circle cx=%2712%27 cy=%277%27 r=%274%27></circle></svg>';">
         </div>
         <div class="ios-notif-body">
             <div class="ios-notif-top">
-                <span class="ios-notif-title" id="ios-notif-sender">FOOLCARD Chat</span>
+                <span class="ios-notif-title" id="ios-notif-sender" onclick="event.stopPropagation(); openPlayerStatsFromNotif()">FOOLCARD Chat</span>
                 <span class="ios-notif-time">зараз</span>
             </div>
             <div class="ios-notif-text" id="ios-notif-msg">Нове повідомлення</div>
@@ -1913,7 +2447,7 @@
         <div class="menu-container">
             <h1>FOOLCARD</h1>
             <p>Введіть ваш нікнейм (від 3 до 20 символів)</p>
-            <input type="text" id="nickname-input" maxlength="20" placeholder="Ваш нікнейм" autocomplete="off" />
+            <input type="text" id="nickname-input" maxlength="20" placeholder="Ваш нікнейм" onkeydown="if(event.key==='Enter') registerNickname()" autocomplete="off" />
             <div class="menu-buttons">
                 <button onclick="registerNickname()">Зареєструватися</button>
             </div>
@@ -1960,16 +2494,16 @@
                 <div id="soc-active-chat-view" class="hidden" style="display: flex; flex-direction: column; height: 100%; min-height: 0;">
                     <div class="soc-chat-header">
                         <button type="button" class="soc-back-btn" onclick="deselectSocChat()" title="Назад до чатів">
-    <img src="back.png" alt="Назад" onerror="this.outerHTML='←';" />
-</button>
+                            <img src="back.png" alt="Назад" onerror="this.outerHTML='←';" />
+                        </button>
 
-                        <div class="soc-peer-pill">
+                        <button type="button" class="soc-peer-pill" onclick="openPlayerStatsByPeerKey(socCurrentPeerId)" title="Статистика гравця">
                             <div class="soc-peer-pill-avatar">
-                                <img id="soc-active-avatar" src="ava.png" alt="Avatar" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'28\' height=\'28\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23888\' stroke-width=\'2\'><path d=\'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\'></path><circle cx=\'12\' cy=\'7\' r=\'4\'></circle></svg>';">
+                                <img id="soc-active-avatar" src="ava.png" alt="Avatar" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%2728%27 height=%2728%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23888%27 stroke-width=%272%27><path d=%27M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2%27></path><circle cx=%2712%27 cy=%277%27 r=%274%27></circle></svg>';">
                                 <span class="soc-status-dot" id="soc-active-status-dot"></span>
                             </div>
                             <span class="soc-peer-pill-name" id="soc-active-nick">User</span>
-                        </div>
+                        </button>
 
                         <button class="soc-invite-play-btn" id="soc-invite-play-btn" onclick="sendGameInviteInChat()">
                             Грати
@@ -2020,9 +2554,10 @@
             </div>
 
             <div id="tab-create" class="tab-content active">
-                <div class="info-hover-card-2">
+                <div class="info-hover-card-2" onclick="copyMyRoomNick()" style="cursor: pointer;">
                     <p style="margin-bottom: 0; color: #b0bec5; font-size: 13px;">Ваш нік для друга:</p>
                     <h1 id="room-code-display" style="color: #ffffff; font-size: 24px; letter-spacing: 2px; margin: 4px 0; word-break: break-all;">----</h1>
+                    <span style="font-size: 11px; color: #78909c;">Натисніть, щоб скопіювати</span>
                 </div>
                 
                 <div class="info-hover-card-3">
@@ -2033,7 +2568,7 @@
             </div>
 
             <div id="tab-join" class="tab-content">
-                <input type="text" id="room-code-input" maxlength="20" placeholder="Нік друга" style="margin-bottom: 0;" autocomplete="off" />
+                <input type="text" id="room-code-input" maxlength="20" placeholder="Нік друга" style="margin-bottom: 0;" onkeydown="if(event.key==='Enter') connectToGame()" autocomplete="off" />
                 <button onclick="connectToGame()">Грати</button>
                 <button onclick="returnToMainFromPlay()" style="background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255,255,255,0.15);">Назад</button>
             </div>
@@ -2041,25 +2576,156 @@
     </div>
 
     <div id="profile-modal" class="modal-overlay hidden">
-        <div class="modal-card">
-            <div class="profile-hover-card-1" style="margin-bottom: 12px;">
-                <h2 style="margin: 0 0 4px 0; font-size: 22px;">Профіль гравця</h2>
-                <p style="margin: 0; font-size: 14px;">Змініть аватарку або нікнейм</p>
+        <div class="modal-card profile-modal-scroll">
+            <div class="profile-hover-card-1" style="margin-bottom: 10px;">
+                <h2 style="margin: 0 0 4px 0; font-size: 20px;">Профіль гравця</h2>
+                <p style="margin: 0; font-size: 13px;">Змініть аватарку, нікнейм та перегляньте статистику</p>
             </div>
             
-            <div class="profile-hover-card-2" style="margin-bottom: 12px;">
+            <div class="profile-hover-card-2" style="margin-bottom: 10px;">
                 <div class="avatar-container" onclick="document.getElementById('avatar-file-input').click()" style="margin: 0 auto;">
-                    <img id="profile-avatar-preview" src="ava.png" alt="Аватарка" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'90\' height=\'90\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23888\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\'></path><circle cx=\'12\' cy=\'7\' r=\'4\'></circle></svg>';">
+                    <img id="profile-avatar-preview" src="ava.png" alt="Аватарка" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%2790%27 height=%2790%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23888%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27><path d=%27M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2%27></path><circle cx=%2712%27 cy=%277%27 r=%274%27></circle></svg>';">
                     <div class="avatar-overlay">Змінити</div>
                 </div>
                 <input type="file" id="avatar-file-input" accept="image/*" style="display: none;" onchange="handleAvatarUpload(event)">
             </div>
 
-            <input type="text" id="profile-nickname-input" maxlength="20" placeholder="Нікнейм" />
+            <input type="text" id="profile-nickname-input" maxlength="20" placeholder="Нікнейм" style="margin-bottom: 10px; padding: 11px;" />
 
-            <div style="display: flex; gap: 10px; margin-top: -2px;">
-                <button onclick="closeProfileModal()" style="background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255,255,255,0.15);">Скасувати</button>
-                <button onclick="saveProfile()" style="background: #ffffff; color: #121212;">Зберегти</button>
+            <div class="stats-row-3">
+                <div class="stats-col">
+                    <div class="stats-col-num" id="stat-wins">0</div>
+                    <div class="stats-col-lbl">Перемоги</div>
+                </div>
+                <div class="stats-col">
+                    <div class="stats-col-num" id="stat-losses">0</div>
+                    <div class="stats-col-lbl">Поразки</div>
+                </div>
+                <div class="stats-col">
+                    <div class="stats-col-num" id="stat-draws">0</div>
+                    <div class="stats-col-lbl">Нічиї</div>
+                </div>
+            </div>
+
+            <div class="stats-extra-line" style="margin-top: 6px;">
+                <span>Всього партій:</span>
+                <strong id="stat-total">0</strong>
+            </div>
+            <div class="stats-extra-line">
+                <span>Вінрейт:</span>
+                <strong id="stat-winrate">0%</strong>
+            </div>
+
+            <div class="match-history-section">
+                <div class="match-history-heading">Останні ігри</div>
+                <div class="match-history-list" id="match-history-list">
+                    <div class="match-history-empty">Ігор ще немає</div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 12px;">
+                <button onclick="closeProfileModal()" style="background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255,255,255,0.15); padding: 11px;">Скасувати</button>
+                <button onclick="saveProfile()" style="background: #ffffff; color: #121212; padding: 11px;">Зберегти</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНЕ ВІКНО СТАТИСТИКИ ГРАВЦЯ (ПРИ НАТИСКАННІ НА АВАТАРКУ АБО НІК) -->
+    <div id="player-stats-modal" class="replay-backdrop hidden" style="z-index: 80;" onclick="if(event.target===this) closePlayerStatsModal()">
+        <div class="player-stats-card">
+            <div style="display: flex; justify-content: flex-end;">
+                <button type="button" class="replay-close-btn" onclick="closePlayerStatsModal()">✕</button>
+            </div>
+
+            <div class="player-stats-avatar-wrap">
+                <img id="pstats-avatar" src="ava.png" alt="Avatar" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%2776%27 height=%2776%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23888%27 stroke-width=%272%27><path d=%27M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2%27></path><circle cx=%2712%27 cy=%277%27 r=%274%27></circle></svg>';">
+            </div>
+
+            <div class="player-stats-nick" id="pstats-nick">Гравець</div>
+            <div class="player-stats-sub" id="pstats-sync-status">Статистика гравця</div>
+
+            <div class="stats-row-3">
+                <div class="stats-col">
+                    <div class="stats-col-num" id="pstats-wins">0</div>
+                    <div class="stats-col-lbl">Перемоги</div>
+                </div>
+                <div class="stats-col">
+                    <div class="stats-col-num" id="pstats-losses">0</div>
+                    <div class="stats-col-lbl">Поразки</div>
+                </div>
+                <div class="stats-col">
+                    <div class="stats-col-num" id="pstats-draws">0</div>
+                    <div class="stats-col-lbl">Нічиї</div>
+                </div>
+            </div>
+
+            <div class="stats-extra-line">
+                <span>Всього партій:</span>
+                <strong id="pstats-total">0</strong>
+            </div>
+            <div class="stats-extra-line">
+                <span>Вінрейт:</span>
+                <strong id="pstats-winrate">0%</strong>
+            </div>
+
+            <div class="player-stats-recent">
+                <div class="player-stats-recent-title">Останні ігри</div>
+                <div class="player-stats-recent-list" id="pstats-recent-list">
+                    <div class="match-history-empty" style="padding: 10px 4px;">Дані відсутні</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА ПЕРЕГЛЯДУ ЗАПИСУ ПАРТІЇ -->
+    <div id="replay-modal" class="replay-backdrop hidden" style="z-index: 85;" onclick="if(event.target===this) closeMatchReplay()">
+        <div class="replay-modal-card">
+            <div class="replay-header">
+                <div class="replay-title-group">
+                    <h2 id="replay-title">Перегляд гри</h2>
+                    <div class="replay-subtitle" id="replay-subtitle">Крок 1 / 1</div>
+                </div>
+                <button type="button" class="replay-close-btn" onclick="closeMatchReplay()">✕</button>
+            </div>
+
+            <div class="replay-stage">
+                <div>
+                    <div class="replay-row-label" id="replay-opp-label">Суперник</div>
+                    <div class="replay-cards-strip" id="replay-opp-hand"></div>
+                </div>
+
+                <div class="replay-middle">
+                    <div class="replay-side-info">
+                        Бито
+                        <strong id="replay-discard-count">0</strong>
+                    </div>
+
+                    <div class="replay-table" id="replay-table-area"></div>
+
+                    <div class="replay-side-info">
+                        Колода (<span id="replay-trump-suit">♠</span>)
+                        <strong id="replay-deck-count">0</strong>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="replay-row-label" id="replay-my-label">Ви</div>
+                    <div class="replay-cards-strip" id="replay-my-hand"></div>
+                </div>
+            </div>
+
+            <div class="replay-controls">
+                <div class="replay-btn-group">
+                    <button type="button" class="replay-ctrl-btn" id="replay-prev-btn" onclick="stepReplay(-1)">⏮</button>
+                    <button type="button" class="replay-ctrl-btn primary" id="replay-play-btn" onclick="toggleReplayPlay()">▶</button>
+                    <button type="button" class="replay-ctrl-btn" id="replay-next-btn" onclick="stepReplay(1)">⏭</button>
+                    <button type="button" class="replay-ctrl-btn" id="replay-speed-btn" onclick="cycleReplaySpeed()">1x</button>
+                </div>
+
+                <div class="replay-scrubber-wrap">
+                    <input type="range" id="replay-range" min="0" max="0" value="0" oninput="seekReplay(this.value)">
+                    <span class="replay-counter" id="replay-step-counter">1 / 1</span>
+                </div>
             </div>
         </div>
     </div>
@@ -2072,7 +2738,7 @@
                 <div style="font-size: 13px; color: #ccc; display: flex; flex-direction: column; gap: 10px; line-height: 1.4;">
                     <h2>Мобільна версія:</h2>
                     <ul style="padding-left: 16px; display: flex; flex-direction: column; gap: 4px;">
-                        <li><strong>Чат і запрошення:</strong> Натисніть <strong>«Чат»</strong> на головному екрані, знайдіть друга за нікнеймом і натисніть <strong>«Запросити грати»</strong> прямо в переписці.</li>
+                        <li><strong>Чат і запрошення:</strong> Натисніть <strong>«Чат»</strong> на головному екрані, знайдіть друга за нікнеймом і натисніть <strong>«Грати»</strong> прямо в переписці.</li>
                         <li><strong>Створення:</strong> «Грати» -> «Створити» та надішліть свій нік другу.</li>
                         <li><strong>Підключення:</strong> Введіть нік друга у вкладці «Підключитися».</li>
                         <li><strong>Карти в руці:</strong> Прокручуйте колоду горизонтально внизу екрана.</li>
@@ -2092,7 +2758,7 @@
                         Усі авторські права та права інтелектуальної власності належать solix.<br><br>
                     </div>
 
-                    <p style="text-align: right; font-size: 11px; color: #888; margin-top: 8px;">solix © v1.16 mob</p>
+                    <p style="text-align: right; font-size: 11px; color: #888; margin-top: 8px;">solix © v2.0 mob</p>
                 </div>
             </div>
 
@@ -2104,9 +2770,9 @@
 
     <div id="game-screen" class="screen hidden">
         <header>
-            <div class="player-hud" id="opponent-hud">
+            <div class="player-hud" id="opponent-hud" onclick="openGamePlayerStats('opponent')" style="cursor: pointer;">
                 <div class="hud-avatar">
-                    <img id="opponent-hud-avatar" src="ava.png" alt="Суперник" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'36\' height=\'36\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23888\' stroke-width=\'2\'><path d=\'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\'></path><circle cx=\'12\' cy=\'7\' r=\'4\'></circle></svg>';">
+                    <img id="opponent-hud-avatar" src="ava.png" alt="Суперник" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%2736%27 height=%2736%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23888%27 stroke-width=%272%27><path d=%27M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2%27></path><circle cx=%2712%27 cy=%277%27 r=%274%27></circle></svg>';">
                 </div>
                 <div class="hud-info">
                     <span class="hud-name" id="opponent-hud-name">Суперник</span>
@@ -2189,7 +2855,19 @@
             <div style="display: flex; flex-direction: column; gap: 12px;">
                 <button onclick="closePauseModal()" style="background: #ffffff; color: #121212;">Назад</button>
                 <button onclick="openRulesModal(true)" style="background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255,255,255,0.15);">Правила гри</button>
-                <button onclick="returnToMenu()" style="background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255,255,255,0.15);">Вийти в меню</button>
+                <button id="offer-draw-btn" onclick="offerDrawFromPause()" style="background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255,255,255,0.15);">Запропонувати нічию</button>
+                <button onclick="surrenderAndExitToMenu()" style="background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255,255,255,0.15);">Здатися та вийти в меню</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="draw-offer-modal" class="replay-backdrop hidden" style="z-index: 65;">
+        <div class="modal-card">
+            <h2>Пропозиція нічиєї</h2>
+            <p id="draw-offer-desc">Суперник пропонує завершити партію внічию. Приймаєте?</p>
+            <div style="display: flex; gap: 10px;">
+                <button onclick="respondDrawOffer(true)" style="background: #ffffff; color: #121212;">Прийняти</button>
+                <button onclick="respondDrawOffer(false)" style="background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255,255,255,0.15);">Відхилити</button>
             </div>
         </div>
     </div>
@@ -2234,6 +2912,7 @@
         let peer = null;
         let conn = null;
         let isHost = false;
+        let hostRetryTimer = null;
 
         let deck = [];
         let hostHand = [];
@@ -2247,6 +2926,631 @@
         let defender = 'guest'; 
 
         let rulesOpenedFromPause = false;
+        let gameResultRecorded = false;
+        let drawOfferSent = false;
+
+        let replayFrames = [];
+        let activeReplayFrames = [];
+        let activeReplayIndex = 0;
+        let replayTimer = null;
+        let replaySpeedMs = 900;
+        let activeReplayMeta = null;
+
+        let inspectingPeerKey = null;
+        let inspectingGameSide = null;
+
+        const DEFAULT_AVA_SVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'><path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'></path><circle cx='12' cy='7' r='4'></circle></svg>";
+
+        /* =========================================================
+           СТАТИСТИКА, ІСТОРІЯ ІГОР ТА ПЕРЕГЛЯД ЗАПИСУ
+           ========================================================= */
+        function getStatsStorageKey(nick = myNickname) {
+            return 'foolcard_stats_' + (nick || 'guest').toLowerCase();
+        }
+
+        function getHistoryStorageKey(nick = myNickname) {
+            return 'foolcard_history_' + (nick || 'guest').toLowerCase();
+        }
+
+        function getPlayerStats(nick = myNickname) {
+            try {
+                const raw = localStorage.getItem(getStatsStorageKey(nick));
+                const parsed = raw ? JSON.parse(raw) : {};
+                return {
+                    wins: Number(parsed.wins) || 0,
+                    losses: Number(parsed.losses) || 0,
+                    draws: Number(parsed.draws) || 0
+                };
+            } catch (e) {
+                return { wins: 0, losses: 0, draws: 0 };
+            }
+        }
+
+        function savePlayerStats(stats, nick = myNickname) {
+            try {
+                localStorage.setItem(getStatsStorageKey(nick), JSON.stringify(stats));
+            } catch (e) {}
+        }
+
+        function getMatchHistory(nick = myNickname) {
+            try {
+                const raw = localStorage.getItem(getHistoryStorageKey(nick));
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed.slice(0, 50) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveMatchHistory(list, nick = myNickname) {
+            try {
+                const trimmed = Array.isArray(list) ? list.slice(0, 50) : [];
+                trimmed.forEach((entry, idx) => {
+                    if (idx >= 3 && entry && entry.replay) {
+                        delete entry.replay;
+                    }
+                });
+                localStorage.setItem(getHistoryStorageKey(nick), JSON.stringify(trimmed));
+            } catch (e) {}
+        }
+
+        function formatMatchTime(ts) {
+            const d = new Date(ts || Date.now());
+            const dd = d.getDate().toString().padStart(2, '0');
+            const mm = (d.getMonth() + 1).toString().padStart(2, '0');
+            const hh = d.getHours().toString().padStart(2, '0');
+            const min = d.getMinutes().toString().padStart(2, '0');
+            return `${dd}.${mm} ${hh}:${min}`;
+        }
+
+        function renderProfileStats(nick = myNickname) {
+            const stats = getPlayerStats(nick);
+            const total = stats.wins + stats.losses + stats.draws;
+            const winrate = total > 0 ? Math.round((stats.wins / total) * 100) : 0;
+
+            const winsEl = document.getElementById('stat-wins');
+            const lossesEl = document.getElementById('stat-losses');
+            const drawsEl = document.getElementById('stat-draws');
+            const totalEl = document.getElementById('stat-total');
+            const winrateEl = document.getElementById('stat-winrate');
+
+            if (winsEl) winsEl.innerText = stats.wins;
+            if (lossesEl) lossesEl.innerText = stats.losses;
+            if (drawsEl) drawsEl.innerText = stats.draws;
+            if (totalEl) totalEl.innerText = total;
+            if (winrateEl) winrateEl.innerText = winrate + '%';
+        }
+
+        function renderMatchHistory(nick = myNickname) {
+            const listEl = document.getElementById('match-history-list');
+            if (!listEl) return;
+
+            const history = getMatchHistory(nick);
+            if (history.length === 0) {
+                listEl.innerHTML = '<div class="match-history-empty">Ігор ще немає</div>';
+                return;
+            }
+
+            listEl.innerHTML = '';
+            history.forEach((item, idx) => {
+                const outcome = item.outcome === 'win' ? 'win' : (item.outcome === 'loss' ? 'loss' : 'draw');
+                const label = outcome === 'win' ? 'Перемога' : (outcome === 'loss' ? 'Поразка' : 'Нічия');
+                const meName = item.me || nick || 'Ви';
+                const oppName = item.opponent || 'Суперник';
+
+                const row = document.createElement('div');
+                row.className = 'match-history-item';
+
+                const leftDiv = document.createElement('div');
+                leftDiv.className = 'match-history-left';
+
+                const oppSpan = document.createElement('span');
+                oppSpan.className = 'match-history-opp';
+                oppSpan.innerText = `${meName} vs ${oppName}`;
+
+                leftDiv.appendChild(oppSpan);
+
+                const metaDiv = document.createElement('div');
+                metaDiv.className = 'match-history-meta';
+
+                if (idx < 3 && Array.isArray(item.replay) && item.replay.length > 0) {
+                    const watchBtn = document.createElement('button');
+                    watchBtn.type = 'button';
+                    watchBtn.className = 'match-watch-btn';
+                    watchBtn.innerText = '▶';
+                    watchBtn.title = 'Перегляд партії';
+                    watchBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        openMatchReplay(idx);
+                    };
+                    metaDiv.appendChild(watchBtn);
+                }
+
+                const outcomeSpan = document.createElement('span');
+                outcomeSpan.className = `match-history-outcome ${outcome}`;
+                outcomeSpan.innerText = label;
+
+                const timeSpan = document.createElement('span');
+                timeSpan.className = 'match-history-time';
+                timeSpan.innerText = formatMatchTime(item.time);
+
+                metaDiv.appendChild(outcomeSpan);
+                metaDiv.appendChild(timeSpan);
+                row.appendChild(leftDiv);
+                row.appendChild(metaDiv);
+                listEl.appendChild(row);
+            });
+        }
+
+        function recordGameResult(title) {
+            if (gameResultRecorded || !myNickname) return;
+            captureReplayFrame(title);
+
+            const stats = getPlayerStats(myNickname);
+            const normalized = String(title || '').toLowerCase();
+
+            let outcome = '';
+            if (normalized.includes('перемога')) {
+                stats.wins += 1;
+                outcome = 'win';
+            } else if (normalized.includes('поразка')) {
+                stats.losses += 1;
+                outcome = 'loss';
+            } else if (normalized.includes('нічия')) {
+                stats.draws += 1;
+                outcome = 'draw';
+            } else {
+                return;
+            }
+
+            gameResultRecorded = true;
+            savePlayerStats(stats, myNickname);
+
+            const history = getMatchHistory(myNickname);
+            history.unshift({
+                me: myNickname,
+                opponent: opponentNickname || 'Суперник',
+                outcome,
+                time: Date.now(),
+                replay: replayFrames.slice()
+            });
+
+            history.forEach((entry, idx) => {
+                if (idx >= 3 && entry.replay) {
+                    delete entry.replay;
+                }
+            });
+
+            while (history.length > 50) {
+                history.pop();
+            }
+            saveMatchHistory(history, myNickname);
+
+            renderProfileStats(myNickname);
+            renderMatchHistory(myNickname);
+        }
+
+        function buildStatsPayloadForNick(nick = myNickname) {
+            const stats = getPlayerStats(nick);
+            const history = getMatchHistory(nick).slice(0, 10).map(item => ({
+                me: item.me,
+                opponent: item.opponent,
+                outcome: item.outcome,
+                time: item.time
+            }));
+            return {
+                nick: nick,
+                avatar: myAvatar || DEFAULT_AVA_SVG,
+                stats,
+                recentGames: history
+            };
+        }
+
+        function cacheRemotePlayerStats(nick, payload) {
+            if (!nick || !payload || !payload.stats) return;
+            try {
+                const key = 'foolcard_remote_stats_' + String(nick).toLowerCase();
+                localStorage.setItem(key, JSON.stringify({
+                    nick: payload.nick || nick,
+                    avatar: payload.avatar || DEFAULT_AVA_SVG,
+                    stats: {
+                        wins: Number(payload.stats.wins) || 0,
+                        losses: Number(payload.stats.losses) || 0,
+                        draws: Number(payload.stats.draws) || 0
+                    },
+                    recentGames: Array.isArray(payload.recentGames) ? payload.recentGames.slice(0, 10) : [],
+                    updatedAt: Date.now()
+                }));
+            } catch (e) {}
+        }
+
+        function getCachedRemotePlayerStats(nick) {
+            if (!nick) return null;
+            try {
+                const raw = localStorage.getItem('foolcard_remote_stats_' + String(nick).toLowerCase());
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function renderPlayerStatsModalData({ nick, avatar, stats, recentGames, syncText }) {
+            const wins = Number(stats && stats.wins) || 0;
+            const losses = Number(stats && stats.losses) || 0;
+            const draws = Number(stats && stats.draws) || 0;
+            const total = wins + losses + draws;
+            const winrate = total > 0 ? Math.round((wins / total) * 100) : 0;
+
+            document.getElementById('pstats-nick').innerText = nick || 'Гравець';
+            document.getElementById('pstats-avatar').src = avatar || DEFAULT_AVA_SVG;
+            document.getElementById('pstats-sync-status').innerText = syncText || 'Статистика гравця';
+            document.getElementById('pstats-wins').innerText = wins;
+            document.getElementById('pstats-losses').innerText = losses;
+            document.getElementById('pstats-draws').innerText = draws;
+            document.getElementById('pstats-total').innerText = total;
+            document.getElementById('pstats-winrate').innerText = winrate + '%';
+
+            const listEl = document.getElementById('pstats-recent-list');
+            const games = Array.isArray(recentGames) ? recentGames : [];
+            if (games.length === 0) {
+                listEl.innerHTML = '<div class="match-history-empty" style="padding: 10px 4px;">Ігор ще немає</div>';
+                return;
+            }
+
+            listEl.innerHTML = '';
+            games.slice(0, 10).forEach(item => {
+                const outcome = item.outcome === 'win' ? 'win' : (item.outcome === 'loss' ? 'loss' : 'draw');
+                const label = outcome === 'win' ? 'Перемога' : (outcome === 'loss' ? 'Поразка' : 'Нічия');
+                const oppName = item.opponent || 'Суперник';
+
+                const row = document.createElement('div');
+                row.className = 'match-history-item';
+
+                const oppSpan = document.createElement('span');
+                oppSpan.className = 'match-history-opp';
+                oppSpan.innerText = `vs ${oppName}`;
+
+                const metaDiv = document.createElement('div');
+                metaDiv.className = 'match-history-meta';
+
+                const badge = document.createElement('span');
+                badge.className = `match-history-outcome ${outcome}`;
+                badge.innerText = label;
+
+                const timeSpan = document.createElement('span');
+                timeSpan.className = 'match-history-time';
+                timeSpan.innerText = formatMatchTime(item.time);
+
+                metaDiv.appendChild(badge);
+                metaDiv.appendChild(timeSpan);
+                row.appendChild(oppSpan);
+                row.appendChild(metaDiv);
+                listEl.appendChild(row);
+            });
+        }
+
+        function openPlayerStatsByPeerKey(peerKey) {
+            if (!peerKey) return;
+            const normalizedKey = String(peerKey).toLowerCase();
+            inspectingPeerKey = normalizedKey;
+            inspectingGameSide = null;
+
+            if (myNickname && normalizedKey === myNickname.toLowerCase()) {
+                const localPayload = buildStatsPayloadForNick(myNickname);
+                renderPlayerStatsModalData({
+                    ...localPayload,
+                    syncText: 'Ваш профіль'
+                });
+                document.getElementById('player-stats-modal').classList.remove('hidden');
+                return;
+            }
+
+            const chat = socChats.get(normalizedKey);
+            const cached = getCachedRemotePlayerStats(normalizedKey);
+            const displayNick = (chat && (chat.displayNick || chat.nick)) || (cached && cached.nick) || peerKey;
+            const ava = (chat && chat.avatar) || (cached && cached.avatar) || DEFAULT_AVA_SVG;
+
+            renderPlayerStatsModalData({
+                nick: displayNick,
+                avatar: ava,
+                stats: cached ? cached.stats : { wins: 0, losses: 0, draws: 0 },
+                recentGames: cached ? cached.recentGames : [],
+                syncText: (chat && chat.conn && chat.conn.open) ? 'Оновлення статистики...' : 'Кешовані дані (офлайн)'
+            });
+            document.getElementById('player-stats-modal').classList.remove('hidden');
+
+            if (chat && chat.conn && chat.conn.open) {
+                chat.conn.send({
+                    type: 'SOC_STATS_REQUEST',
+                    requester: myNickname
+                });
+            } else if (socPeer && !socPeer.destroyed) {
+                const tempConn = socPeer.connect('fc-soc-' + normalizedKey);
+                tempConn.on('open', () => {
+                    tempConn.send({
+                        type: 'SOC_STATS_REQUEST',
+                        requester: myNickname
+                    });
+                });
+                tempConn.on('data', (d) => {
+                    if (d && d.type === 'SOC_STATS_RESPONSE' && d.payload) {
+                        cacheRemotePlayerStats(normalizedKey, d.payload);
+                        if (!document.getElementById('player-stats-modal').classList.contains('hidden') && inspectingPeerKey === normalizedKey) {
+                            renderPlayerStatsModalData({
+                                ...d.payload,
+                                nick: displayNick,
+                                avatar: d.payload.avatar || ava,
+                                syncText: 'Актуальна статистика'
+                            });
+                        }
+                    }
+                });
+            }
+        }
+
+        function openGamePlayerStats(side) {
+            inspectingGameSide = side;
+            inspectingPeerKey = null;
+
+            if (side === 'me') {
+                const localPayload = buildStatsPayloadForNick(myNickname);
+                renderPlayerStatsModalData({
+                    ...localPayload,
+                    syncText: 'Ваш профіль'
+                });
+                document.getElementById('player-stats-modal').classList.remove('hidden');
+                return;
+            }
+
+            const oppNick = opponentNickname || 'Суперник';
+            const oppAva = opponentAvatar || DEFAULT_AVA_SVG;
+            const cached = getCachedRemotePlayerStats(oppNick);
+
+            renderPlayerStatsModalData({
+                nick: oppNick,
+                avatar: oppAva,
+                stats: cached ? cached.stats : { wins: 0, losses: 0, draws: 0 },
+                recentGames: cached ? cached.recentGames : [],
+                syncText: (conn && conn.open) ? 'Запит статистики гравця...' : 'Дані недоступні'
+            });
+            document.getElementById('player-stats-modal').classList.remove('hidden');
+
+            if (conn && conn.open) {
+                conn.send({
+                    type: 'STATS_REQUEST',
+                    requester: myNickname
+                });
+            }
+        }
+
+        function openPlayerStatsFromNotif() {
+            if (iosNotifTargetPeerId) {
+                openPlayerStatsByPeerKey(iosNotifTargetPeerId);
+            }
+        }
+
+        function closePlayerStatsModal() {
+            inspectingPeerKey = null;
+            inspectingGameSide = null;
+            document.getElementById('player-stats-modal').classList.add('hidden');
+        }
+
+        function cloneData(obj) {
+            return obj === undefined ? null : JSON.parse(JSON.stringify(obj));
+        }
+
+        function captureReplayFrame(note = '') {
+            const myHandSnapshot = cloneData(getMyHand() || []);
+            const oppHandSnapshot = cloneData(getOpponentHand() || []);
+
+            const frame = {
+                t: Date.now(),
+                note,
+                isHostView: isHost,
+                deckCount: Array.isArray(deck) ? deck.length : 0,
+                myHand: myHandSnapshot,
+                oppHand: oppHandSnapshot,
+                oppCount: oppHandSnapshot.length,
+                table: cloneData(table || []),
+                discardPileCount: Number(discardPileCount) || 0,
+                trumpSuit: trumpSuit || '',
+                trumpCard: cloneData(trumpCard),
+                attacker,
+                defender
+            };
+
+            const prev = replayFrames[replayFrames.length - 1];
+            if (!prev || JSON.stringify({
+                deckCount: prev.deckCount,
+                myHand: prev.myHand,
+                oppHand: prev.oppHand,
+                oppCount: prev.oppCount,
+                table: prev.table,
+                discardPileCount: prev.discardPileCount,
+                attacker: prev.attacker,
+                defender: prev.defender
+            }) !== JSON.stringify({
+                deckCount: frame.deckCount,
+                myHand: frame.myHand,
+                oppHand: frame.oppHand,
+                oppCount: frame.oppCount,
+                table: frame.table,
+                discardPileCount: frame.discardPileCount,
+                attacker: frame.attacker,
+                defender: frame.defender
+            })) {
+                replayFrames.push(frame);
+                if (replayFrames.length > 220) {
+                    replayFrames.shift();
+                }
+            }
+        }
+
+        function renderReplayMiniCard(card, faceDown = false) {
+            if (faceDown || !card) {
+                return `<div class="card back replay-mini-card">?</div>`;
+            }
+            return `
+                <div class="card replay-mini-card ${card.color}">
+                    <span>${card.value}</span>
+                    <span style="font-size: 16px; text-align: center;">${card.suit}</span>
+                    <span style="align-self: flex-end;">${card.value}</span>
+                </div>
+            `;
+        }
+
+        function renderReplayFrame() {
+            const total = activeReplayFrames.length;
+            if (total === 0) return;
+
+            activeReplayIndex = Math.max(0, Math.min(total - 1, activeReplayIndex));
+            const frame = activeReplayFrames[activeReplayIndex];
+
+            const meTitle = (activeReplayMeta && activeReplayMeta.me) || myNickname || 'Ви';
+            const oppTitle = (activeReplayMeta && activeReplayMeta.opponent) || 'Суперник';
+
+            const oppCards = Array.isArray(frame.oppHand) ? frame.oppHand : [];
+            const oppCount = oppCards.length > 0 ? oppCards.length : (Number(frame.oppCount) || 0);
+            const myCards = Array.isArray(frame.myHand) ? frame.myHand : [];
+
+            document.getElementById('replay-title').innerText = `${meTitle} vs ${oppTitle}`;
+            document.getElementById('replay-opp-label').innerText = `${oppTitle} (${oppCount} карт)`;
+            document.getElementById('replay-my-label').innerText = `${meTitle} (${myCards.length} карт)`;
+            document.getElementById('replay-discard-count').innerText = frame.discardPileCount;
+            document.getElementById('replay-deck-count').innerText = frame.deckCount;
+            document.getElementById('replay-trump-suit').innerText = frame.trumpSuit || '—';
+
+            const roleInfo = frame.attacker === 'host'
+                ? (frame.isHostView ? 'Хід: Ви' : 'Хід: Суперник')
+                : (frame.isHostView ? 'Хід: Суперник' : 'Хід: Ви');
+            document.getElementById('replay-subtitle').innerText = `${roleInfo}${frame.note ? ' • ' + frame.note : ''}`;
+
+            const oppStripEl = document.getElementById('replay-opp-hand');
+            if (oppCards.length > 0) {
+                oppStripEl.innerHTML = oppCards.map(c => renderReplayMiniCard(c, false)).join('');
+            } else if (oppCount > 0) {
+                oppStripEl.innerHTML = Array.from({ length: oppCount }, () => renderReplayMiniCard(null, true)).join('');
+            } else {
+                oppStripEl.innerHTML = '<span style="color:#78909c;font-size:12px;">Немає карт</span>';
+            }
+
+            const myStripEl = document.getElementById('replay-my-hand');
+            myStripEl.innerHTML = myCards.length > 0
+                ? myCards.map(c => renderReplayMiniCard(c, false)).join('')
+                : '<span style="color:#78909c;font-size:12px;">Немає карт</span>';
+
+            const tableHtml = (frame.table || []).map(pair => `
+                <div class="replay-pair">
+                    ${renderReplayMiniCard(pair.attack, false)}
+                    ${pair.defense ? renderReplayMiniCard(pair.defense, false) : ''}
+                </div>
+            `).join('');
+            document.getElementById('replay-table-area').innerHTML = tableHtml || '<span style="color:rgba(255,255,255,0.45);font-size:12px;">Стіл порожній</span>';
+
+            const rangeEl = document.getElementById('replay-range');
+            rangeEl.max = String(Math.max(0, total - 1));
+            rangeEl.value = String(activeReplayIndex);
+
+            document.getElementById('replay-step-counter').innerText = `${activeReplayIndex + 1} / ${total}`;
+            document.getElementById('replay-prev-btn').disabled = activeReplayIndex <= 0;
+            document.getElementById('replay-next-btn').disabled = activeReplayIndex >= total - 1;
+        }
+
+        function stopReplayTimer() {
+            if (replayTimer) {
+                clearInterval(replayTimer);
+                replayTimer = null;
+            }
+            const playBtn = document.getElementById('replay-play-btn');
+            if (playBtn) playBtn.textContent = '▶';
+        }
+
+        function startReplayTimer() {
+            stopReplayTimer();
+            if (activeReplayFrames.length <= 1) return;
+            if (activeReplayIndex >= activeReplayFrames.length - 1) {
+                activeReplayIndex = 0;
+                renderReplayFrame();
+            }
+            const playBtn = document.getElementById('replay-play-btn');
+            if (playBtn) playBtn.textContent = '⏸';
+
+            replayTimer = setInterval(() => {
+                if (activeReplayIndex < activeReplayFrames.length - 1) {
+                    activeReplayIndex += 1;
+                    renderReplayFrame();
+                } else {
+                    stopReplayTimer();
+                }
+            }, replaySpeedMs);
+        }
+
+        function toggleReplayPlay() {
+            if (replayTimer) {
+                stopReplayTimer();
+            } else {
+                startReplayTimer();
+            }
+        }
+
+        function stepReplay(delta) {
+            stopReplayTimer();
+            activeReplayIndex = Math.max(0, Math.min(activeReplayFrames.length - 1, activeReplayIndex + delta));
+            renderReplayFrame();
+        }
+
+        function seekReplay(val) {
+            stopReplayTimer();
+            activeReplayIndex = Number(val) || 0;
+            renderReplayFrame();
+        }
+
+        function cycleReplaySpeed() {
+            if (replaySpeedMs === 900) {
+                replaySpeedMs = 450;
+                document.getElementById('replay-speed-btn').innerText = '2x';
+            } else {
+                replaySpeedMs = 900;
+                document.getElementById('replay-speed-btn').innerText = '1x';
+            }
+            if (replayTimer) startReplayTimer();
+        }
+
+        function openMatchReplay(historyIdx) {
+            const history = getMatchHistory(myNickname);
+            const item = history[historyIdx];
+            if (!item || !Array.isArray(item.replay) || item.replay.length === 0) {
+                showToast('Запис цієї гри недоступний.');
+                return;
+            }
+            stopReplayTimer();
+            activeReplayFrames = item.replay;
+            activeReplayIndex = 0;
+            activeReplayMeta = item;
+            replaySpeedMs = 900;
+            document.getElementById('replay-speed-btn').innerText = '1x';
+            document.getElementById('replay-modal').classList.remove('hidden');
+            renderReplayFrame();
+        }
+
+        function closeMatchReplay() {
+            stopReplayTimer();
+            activeReplayFrames = [];
+            activeReplayIndex = 0;
+            activeReplayMeta = null;
+            document.getElementById('replay-modal').classList.add('hidden');
+        }
+
+        function copyMyRoomNick() {
+            if (!myNickname) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(myNickname).then(() => {
+                    showToast(`Нік «${myNickname}» скопійовано!`);
+                }).catch(() => {});
+            } else {
+                showToast(`Ваш нік: ${myNickname}`);
+            }
+        }
 
         /* =========================================================
            FOOLCARD CHAT ENGINE (P2P ЧАТ НА ГОЛОВНОМУ ЕКРАНІ)
@@ -2258,8 +3562,6 @@
         let socPeerTyping = false;
         let iosNotifTimeout = null;
         let iosNotifTargetPeerId = null;
-
-        const DEFAULT_AVA_SVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'><path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'></path><circle cx='12' cy='7' r='4'></circle></svg>";
 
         function syncMobileChatPanels() {
             const sidebar = document.getElementById('soc-sidebar');
@@ -2307,7 +3609,7 @@
                     socChats.set(peerKey, {
                         nick: peerKey,
                         displayNick: peerKey,
-                        avatar: myAvatar ? 'ava.png' : DEFAULT_AVA_SVG,
+                        avatar: myAvatar || DEFAULT_AVA_SVG,
                         status: 'online',
                         conn: incomingConn,
                         unread: 0,
@@ -2361,6 +3663,27 @@
                     saveSocChatsToStorage();
                     renderSocChatsList();
                     if (socCurrentPeerId === peerKey) updateSocHeaderStatus();
+                    if (!document.getElementById('player-stats-modal').classList.contains('hidden') && inspectingPeerKey === peerKey) {
+                        document.getElementById('pstats-nick').innerText = targetChat.displayNick;
+                        document.getElementById('pstats-avatar').src = targetChat.avatar || DEFAULT_AVA_SVG;
+                    }
+                } else if (data.type === 'SOC_STATS_REQUEST') {
+                    connection.send({
+                        type: 'SOC_STATS_RESPONSE',
+                        payload: buildStatsPayloadForNick(myNickname)
+                    });
+                } else if (data.type === 'SOC_STATS_RESPONSE' && data.payload) {
+                    const resolvedNick = (targetChat && (targetChat.displayNick || targetChat.nick)) || data.payload.nick || peerKey;
+                    const resolvedAva = (targetChat && targetChat.avatar) || data.payload.avatar || DEFAULT_AVA_SVG;
+                    cacheRemotePlayerStats(peerKey, { ...data.payload, nick: resolvedNick, avatar: resolvedAva });
+                    if (!document.getElementById('player-stats-modal').classList.contains('hidden') && inspectingPeerKey === peerKey) {
+                        renderPlayerStatsModalData({
+                            ...data.payload,
+                            nick: resolvedNick,
+                            avatar: resolvedAva,
+                            syncText: 'Актуальна статистика'
+                        });
+                    }
                 } else if (data.type === 'SOC_MSG' || data.type === 'SOC_IMG') {
                     socPeerTyping = false;
                     const msgObj = {
@@ -2657,9 +3980,32 @@
 
             area.innerHTML = '';
 
+            const peerDisplayName = chat.displayNick || chat.nick;
+            const peerAvaSrc = chat.avatar || DEFAULT_AVA_SVG;
+            const myAvaSrc = myAvatar || DEFAULT_AVA_SVG;
+
             chat.history.forEach(msg => {
+                const isMy = msg.side === 'my';
+                const row = document.createElement('div');
+                row.className = 'soc-msg-row ' + (isMy ? 'my' : 'other');
+
+                const rowAva = document.createElement('div');
+                rowAva.className = 'soc-msg-row-avatar';
+                rowAva.onclick = () => openPlayerStatsByPeerKey(isMy ? myNickname : peerKey);
+
+                const rowAvaImg = document.createElement('img');
+                rowAvaImg.src = isMy ? myAvaSrc : peerAvaSrc;
+                rowAvaImg.onerror = () => { rowAvaImg.src = DEFAULT_AVA_SVG; };
+                rowAva.appendChild(rowAvaImg);
+
                 const bubble = document.createElement('div');
-                bubble.className = 'soc-msg ' + (msg.side === 'my' ? 'my' : 'other');
+                bubble.className = 'soc-msg ' + (isMy ? 'my' : 'other');
+
+                const authorLabel = document.createElement('div');
+                authorLabel.className = 'soc-msg-author-inline';
+                authorLabel.innerText = isMy ? myNickname : peerDisplayName;
+                authorLabel.onclick = () => openPlayerStatsByPeerKey(isMy ? myNickname : peerKey);
+                bubble.appendChild(authorLabel);
 
                 const d = new Date(msg.time || Date.now());
                 const timeStr = `${d.getHours().toString().padStart(2,'0')}:${d.getMinutes().toString().padStart(2,'0')}`;
@@ -2682,14 +4028,14 @@
                         if (msg.status === 'declined') statusText = '✖ Запрошення відхилено';
                         card.innerHTML = `
                             <div class="game-invite-title">♠ Запрошення в гру</div>
-                            <div class="game-invite-sub">Ви запросили ${escapeSocHtml(chat.displayNick)} зіграти в Дурака.</div>
+                            <div class="game-invite-sub">Ви запросили ${escapeSocHtml(peerDisplayName)} зіграти в Дурака.</div>
                             <div class="invite-status-label">${statusText}</div>
                         `;
                     } else {
                         if (msg.status === 'pending') {
                             card.innerHTML = `
                                 <div class="game-invite-title">♠ Запрошення в гру</div>
-                                <div class="game-invite-sub">${escapeSocHtml(chat.displayNick)} запрошує вас зіграти в Дурака!</div>
+                                <div class="game-invite-sub">${escapeSocHtml(peerDisplayName)} запрошує вас зіграти в Дурака!</div>
                                 <div class="game-invite-actions">
                                     <button class="invite-accept-btn" onclick="respondToGameInvite('${peerKey}', '${msg.inviteId}', true)">Прийняти</button>
                                     <button class="invite-decline-btn" onclick="respondToGameInvite('${peerKey}', '${msg.inviteId}', false)">Відхилити</button>
@@ -2711,7 +4057,9 @@
                 tEl.innerText = timeStr;
                 bubble.appendChild(tEl);
 
-                area.appendChild(bubble);
+                row.appendChild(rowAva);
+                row.appendChild(bubble);
+                area.appendChild(row);
             });
 
             if (socPeerTyping) {
@@ -2958,7 +4306,7 @@
             return String(str).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
         }
 
-        window.onload = () => {
+        function initAppState() {
             const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
             const isWideScreen = window.innerWidth > 1024;
             if (!isMobile && isWideScreen) return;
@@ -2967,9 +4315,13 @@
                 document.getElementById('auth-screen').classList.add('hidden');
                 document.getElementById('welcome-user').innerText = `Вітаємо, ${myNickname}!`;
                 document.getElementById('main-menu').classList.remove('hidden');
+                renderProfileStats(myNickname);
+                renderMatchHistory(myNickname);
                 initSocChatService();
             }
-        };
+        }
+
+        window.addEventListener('DOMContentLoaded', initAppState);
 
         function openPauseModalFromButton() {
             const rulesModal = document.getElementById('rules-modal');
@@ -2978,6 +4330,15 @@
                 return;
             }
             togglePause();
+        }
+
+        function openPauseModal() {
+            const drawBtn = document.getElementById('offer-draw-btn');
+            if (drawBtn) {
+                drawBtn.disabled = drawOfferSent || !(conn && conn.open);
+                drawBtn.innerText = drawOfferSent ? 'Нічию запропоновано' : 'Запропонувати нічию';
+            }
+            document.getElementById('pause-modal').classList.remove('hidden');
         }
 
         function togglePause() {
@@ -2993,9 +4354,9 @@
             if (!gameScreen.classList.contains('hidden') && gameOverModal.classList.contains('hidden')) {
                 const pauseModal = document.getElementById('pause-modal');
                 if (pauseModal.classList.contains('hidden')) {
-                    pauseModal.classList.remove('hidden');
+                    openPauseModal();
                 } else {
-                    pauseModal.classList.add('hidden');
+                    closePauseModal();
                 }
             }
         }
@@ -3030,7 +4391,7 @@
             }
         });
 
-        /* --- ЛОГІКА P2P ЧАТУ --- */
+        /* --- ЛОГІКА P2P ЧАТУ В ГРІ --- */
         function toggleChat() {
             const chatPopup = document.getElementById('chat-popup');
             if (chatPopup.classList.contains('hidden')) {
@@ -3070,34 +4431,51 @@
             conn.send({
                 type: 'CHAT',
                 sender: myNickname,
+                avatar: myAvatar,
                 text: text
             });
 
-            appendChatMessage(myNickname, text, true);
+            appendChatMessage(myNickname, text, true, myAvatar);
 
             if (customText === null) {
                 input.value = '';
             }
         }
 
-        function appendChatMessage(sender, text, isMe) {
+        function appendChatMessage(sender, text, isMe, senderAvatar = null) {
             const messagesBox = document.getElementById('chat-messages');
             const hint = document.getElementById('chat-empty-hint');
             if (hint) hint.remove();
+
+            const rowEl = document.createElement('div');
+            rowEl.className = `chat-msg-row ${isMe ? 'me' : 'opp'}`;
+
+            const avaBox = document.createElement('div');
+            avaBox.className = 'chat-msg-avatar';
+            avaBox.onclick = () => openGamePlayerStats(isMe ? 'me' : 'opponent');
+
+            const avaImg = document.createElement('img');
+            avaImg.src = isMe ? (myAvatar || DEFAULT_AVA_SVG) : (senderAvatar || opponentAvatar || DEFAULT_AVA_SVG);
+            avaImg.onerror = () => { avaImg.src = DEFAULT_AVA_SVG; };
+            avaBox.appendChild(avaImg);
 
             const msgEl = document.createElement('div');
             msgEl.className = `chat-msg ${isMe ? 'me' : 'opp'}`;
 
             const authorEl = document.createElement('span');
             authorEl.className = 'chat-msg-author';
-            authorEl.innerText = isMe ? 'Ви' : sender;
+            authorEl.innerText = isMe ? `${myNickname} (Ви)` : (sender || opponentNickname);
+            authorEl.onclick = () => openGamePlayerStats(isMe ? 'me' : 'opponent');
 
             const textEl = document.createElement('span');
             textEl.innerText = text;
 
             msgEl.appendChild(authorEl);
             msgEl.appendChild(textEl);
-            messagesBox.appendChild(msgEl);
+
+            rowEl.appendChild(avaBox);
+            rowEl.appendChild(msgEl);
+            messagesBox.appendChild(rowEl);
             messagesBox.scrollTop = messagesBox.scrollHeight;
 
             if (!isMe && document.getElementById('chat-popup').classList.contains('hidden')) {
@@ -3118,6 +4496,59 @@
             document.getElementById('pause-modal').classList.add('hidden');
         }
 
+        function offerDrawFromPause() {
+            if (!conn || !conn.open) {
+                showToast("Немає з'єднання з суперником!");
+                return;
+            }
+            if (drawOfferSent) {
+                showToast("Ви вже надіслали пропозицію нічиєї.");
+                return;
+            }
+            drawOfferSent = true;
+            conn.send({
+                type: 'DRAW_OFFER',
+                sender: myNickname
+            });
+            closePauseModal();
+            showToast("Пропозицію нічиєї надіслано супернику.");
+        }
+
+        function respondDrawOffer(accepted) {
+            document.getElementById('draw-offer-modal').classList.add('hidden');
+            if (!conn || !conn.open) return;
+
+            if (accepted) {
+                conn.send({ type: 'DRAW_RESPONSE', accepted: true });
+                triggerGameOver("Нічия!", "Гравці погодилися на нічию.", "Нічия!");
+            } else if (conn && conn.open) {
+                conn.send({ type: 'DRAW_RESPONSE', accepted: false });
+                showToast("Ви відхилили пропозицію нічиєї.");
+            }
+        }
+
+        function surrenderAndExitToMenu() {
+            closePauseModal();
+            if (gameResultRecorded) {
+                returnToMenu();
+                return;
+            }
+
+            recordGameResult("Поразка");
+
+            if (conn && conn.open) {
+                try {
+                    conn.send({
+                        type: 'GAME_OVER',
+                        title: "Перемога!",
+                        desc: `${myNickname} здався та вийшов з гри.`
+                    });
+                } catch (e) {}
+            }
+
+            returnToMenu();
+        }
+
         function openRulesModal(fromPause = false) {
             rulesOpenedFromPause = fromPause;
             document.getElementById('pause-modal').classList.add('hidden');
@@ -3127,12 +4558,16 @@
         function closeRulesModal() {
             document.getElementById('rules-modal').classList.add('hidden');
             if (rulesOpenedFromPause) {
-                document.getElementById('pause-modal').classList.remove('hidden');
+                openPauseModal();
                 rulesOpenedFromPause = false;
             }
         }
 
         function switchTab(tabName) {
+            if (hostRetryTimer) {
+                clearTimeout(hostRetryTimer);
+                hostRetryTimer = null;
+            }
             if (peer) {
                 peer.destroy();
                 peer = null;
@@ -3169,6 +4604,10 @@
         }
 
         function returnToMainFromPlay() {
+            if (hostRetryTimer) {
+                clearTimeout(hostRetryTimer);
+                hostRetryTimer = null;
+            }
             if (peer) {
                 peer.destroy();
                 peer = null;
@@ -3177,22 +4616,49 @@
             document.getElementById('main-menu').classList.remove('hidden');
         }
 
-        function initHosting() {
+        function initHosting(retryCount = 0) {
+            if (!myNickname) return;
+            if (hostRetryTimer) {
+                clearTimeout(hostRetryTimer);
+                hostRetryTimer = null;
+            }
+
             document.getElementById('room-code-display').innerText = myNickname;
-            document.getElementById('wait-status').innerText = "Очікування підключення...";
+            document.getElementById('wait-status').innerText = retryCount > 0
+                ? "Оновлення сесії кімнати..."
+                : "Очікування підключення...";
 
             isHost = true;
-            if (peer) peer.destroy();
-            peer = new Peer('fc-' + myNickname.toLowerCase());
+            if (peer) {
+                try { peer.destroy(); } catch (e) {}
+                peer = null;
+            }
 
-            peer.on('connection', (connection) => {
+            const currentPeer = new Peer('fc-' + myNickname.toLowerCase());
+            peer = currentPeer;
+
+            currentPeer.on('connection', (connection) => {
+                if (peer !== currentPeer) return;
                 conn = connection;
                 setupConnectionListeners();
                 document.getElementById('wait-status').innerText = "Гравець підключився! Запуск...";
                 setTimeout(startHostGame, 1000);
             });
 
-            peer.on('error', (err) => {
+            currentPeer.on('error', (err) => {
+                if (peer !== currentPeer) return;
+
+                if (err && err.type === 'unavailable-id') {
+                    if (retryCount < 5) {
+                        document.getElementById('wait-status').innerText = "Оновлення сесії кімнати...";
+                        hostRetryTimer = setTimeout(() => initHosting(retryCount + 1), 1500);
+                    } else {
+                        document.getElementById('wait-status').innerText = "Нік тимчасово зайнятий у мережі";
+                        showToast("Цей нік вже зайнятий іншим гравцем у мережі.");
+                    }
+                    return;
+                }
+
                 showToast("Нік зайнятий або помилка мережі.");
             });
         }
@@ -3208,6 +4674,12 @@
                 return;
             }
 
+            if (hostRetryTimer) {
+                clearTimeout(hostRetryTimer);
+                hostRetryTimer = null;
+            }
+
+            isHost = false;
             if (peer) peer.destroy();
             peer = new Peer();
 
@@ -3237,12 +4709,16 @@
             document.getElementById('auth-screen').classList.add('hidden');
             document.getElementById('welcome-user').innerText = `Вітаємо, ${myNickname}!`;
             document.getElementById('main-menu').classList.remove('hidden');
+            renderProfileStats(myNickname);
+            renderMatchHistory(myNickname);
             initSocChatService();
         }
 
         function openProfileModal() {
             document.getElementById('profile-nickname-input').value = myNickname;
             document.getElementById('profile-avatar-preview').src = myAvatar;
+            renderProfileStats(myNickname);
+            renderMatchHistory(myNickname);
             document.getElementById('profile-modal').classList.remove('hidden');
         }
 
@@ -3256,8 +4732,25 @@
 
             const reader = new FileReader();
             reader.onload = function(e) {
-                myAvatar = e.target.result;
-                document.getElementById('profile-avatar-preview').src = myAvatar;
+                const img = new Image();
+                img.onload = function() {
+                    const size = 160;
+                    const canvas = document.createElement('canvas');
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+                    const minSide = Math.min(img.width, img.height);
+                    const sx = (img.width - minSide) / 2;
+                    const sy = (img.height - minSide) / 2;
+                    ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+                    myAvatar = canvas.toDataURL('image/jpeg', 0.82);
+                    document.getElementById('profile-avatar-preview').src = myAvatar;
+                };
+                img.onerror = function() {
+                    myAvatar = e.target.result;
+                    document.getElementById('profile-avatar-preview').src = myAvatar;
+                };
+                img.src = e.target.result;
             };
             reader.readAsDataURL(file);
         }
@@ -3269,12 +4762,28 @@
                 return;
             }
 
+            const oldNick = myNickname;
             const nickChanged = newNick.toLowerCase() !== myNickname.toLowerCase();
+            if (nickChanged && oldNick) {
+                const oldStats = getPlayerStats(oldNick);
+                savePlayerStats(oldStats, newNick);
+                const oldHistory = getMatchHistory(oldNick);
+                saveMatchHistory(oldHistory, newNick);
+            }
+
             myNickname = newNick;
-            localStorage.setItem('foolcard_nickname', myNickname);
-            localStorage.setItem('foolcard_avatar', myAvatar);
+            try {
+                localStorage.setItem('foolcard_nickname', myNickname);
+                localStorage.setItem('foolcard_avatar', myAvatar);
+            } catch (e) {
+                myAvatar = 'ava.png';
+                try { localStorage.setItem('foolcard_avatar', myAvatar); } catch (_) {}
+                showToast("Аватарка занадто велика для пам'яті браузера, скинуто на стандартну.");
+            }
 
             document.getElementById('welcome-user').innerText = `Вітаємо, ${myNickname}!`;
+            renderProfileStats(myNickname);
+            renderMatchHistory(myNickname);
             closeProfileModal();
             showToast("Профіль оновлено!");
 
@@ -3310,6 +4819,7 @@
                 });
 
                 if (!isHost) {
+                    replayFrames = [];
                     startGameScreen();
                 }
             });
@@ -3319,27 +4829,70 @@
                     opponentNickname = data.nickname;
                     opponentAvatar = data.avatar;
                     updateUI();
+                } else if (data.type === 'STATS_REQUEST') {
+                    conn.send({
+                        type: 'STATS_RESPONSE',
+                        payload: buildStatsPayloadForNick(myNickname)
+                    });
+                } else if (data.type === 'STATS_RESPONSE' && data.payload) {
+                    const resolvedNick = opponentNickname || data.payload.nick || 'Суперник';
+                    const resolvedAva = opponentAvatar || data.payload.avatar || DEFAULT_AVA_SVG;
+                    cacheRemotePlayerStats(resolvedNick, { ...data.payload, nick: resolvedNick, avatar: resolvedAva });
+                    if (!document.getElementById('player-stats-modal').classList.contains('hidden') && inspectingGameSide === 'opponent') {
+                        renderPlayerStatsModalData({
+                            ...data.payload,
+                            nick: resolvedNick,
+                            avatar: resolvedAva,
+                            syncText: 'Актуальна статистика'
+                        });
+                    }
                 } else if (data.type === 'STATE') {
                     syncState(data.state);
+                    captureReplayFrame();
                     updateUI();
                 } else if (data.type === 'CHAT') {
-                    appendChatMessage(data.sender || opponentNickname, data.text, false);
+                    appendChatMessage(data.sender || opponentNickname, data.text, false, data.avatar || opponentAvatar);
+                } else if (data.type === 'DRAW_OFFER') {
+                    closePauseModal();
+                    const senderName = data.sender || opponentNickname || 'Суперник';
+                    document.getElementById('draw-offer-desc').innerText = `${senderName} пропонує завершити партію внічию. Приймаєте?`;
+                    document.getElementById('draw-offer-modal').classList.remove('hidden');
+                } else if (data.type === 'DRAW_RESPONSE') {
+                    drawOfferSent = false;
+                    if (data.accepted) {
+                        triggerGameOver("Нічия!", "Суперник погодився на нічию.", "Нічия!");
+                    } else {
+                        showToast("Суперник відхилив пропозицію нічиєї.");
+                    }
                 } else if (data.type === 'GAME_OVER') {
                     showGameOver(data.title, data.desc);
                 }
             });
 
             conn.on('close', () => {
+                if (!gameResultRecorded && document.getElementById('game-over-modal').classList.contains('hidden')) {
+                    recordGameResult("Перемога!");
+                }
                 showToast("Суперник вийшов з гри.");
                 returnToMenu();
             });
         }
 
         function returnToMenu() {
+            stopReplayTimer();
+            closeMatchReplay();
+            closePlayerStatsModal();
+            if (hostRetryTimer) {
+                clearTimeout(hostRetryTimer);
+                hostRetryTimer = null;
+            }
             if (peer) peer.destroy();
             peer = null;
             conn = null;
             isHost = false;
+            gameResultRecorded = false;
+            drawOfferSent = false;
+            replayFrames = [];
             opponentNickname = 'Суперник';
             opponentAvatar = 'ava.png';
             rulesOpenedFromPause = false;
@@ -3348,16 +4901,20 @@
             document.getElementById('play-menu').classList.add('hidden');
             document.getElementById('game-screen').classList.add('hidden');
             document.getElementById('game-over-modal').classList.add('hidden');
+            document.getElementById('draw-offer-modal').classList.add('hidden');
             document.getElementById('pause-modal').classList.add('hidden');
             document.getElementById('rules-modal').classList.add('hidden');
             document.getElementById('main-menu').classList.remove('hidden');
         }
 
         function startGameScreen() {
+            gameResultRecorded = false;
+            drawOfferSent = false;
             resetChat();
             document.getElementById('play-menu').classList.add('hidden');
             document.getElementById('main-menu').classList.add('hidden');
             document.getElementById('game-over-modal').classList.add('hidden');
+            document.getElementById('draw-offer-modal').classList.add('hidden');
             document.getElementById('pause-modal').classList.add('hidden');
             document.getElementById('rules-modal').classList.add('hidden');
             document.getElementById('game-screen').classList.remove('hidden');
@@ -3387,6 +4944,7 @@
         }
 
         function startHostGame() {
+            replayFrames = [];
             createDeck();
             discardPileCount = 0;
             trumpCard = deck[0];
@@ -3413,6 +4971,7 @@
             }
 
             startGameScreen();
+            captureReplayFrame('Початок партії');
             checkActionState();
         }
 
@@ -3426,6 +4985,7 @@
         function getOpponentHand() { return isHost ? guestHand : hostHand; }
 
         function checkActionState() {
+            captureReplayFrame();
             if (isHost) {
                 checkWinner();
                 sendState();
@@ -3711,13 +5271,17 @@
         }
 
         function checkWinner() {
+            if (gameResultRecorded) return true;
             if (deck.length === 0) {
                 if (hostHand.length === 0 && guestHand.length === 0) {
                     triggerGameOver("Нічия!", "Партія завершилася нічиєю.", "Нічия!");
+                    return true;
                 } else if (hostHand.length === 0 && guestHand.length > 0) {
                     triggerGameOver("Перемога!", "Вітаємо! Ви виграли партію.", "Поразка");
+                    return true;
                 } else if (guestHand.length === 0 && hostHand.length > 0) {
                     triggerGameOver("Поразка", "Суперник виявився спритнішим.", "Перемога!");
+                    return true;
                 }
             }
 
@@ -3738,6 +5302,7 @@
         }
 
         function showGameOver(title, desc) {
+            recordGameResult(title);
             document.getElementById('modal-title').innerText = title;
             document.getElementById('modal-desc').innerText = desc;
             document.getElementById('game-over-modal').classList.remove('hidden');
